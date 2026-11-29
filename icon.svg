@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="portalBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#4F46E5"/>
-      <stop offset="100%" stop-color="#7C3AED"/>
+      <stop offset="55%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#0D9488"/>
     </linearGradient>
   </defs>
-  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
-  <path d="M56 188h144v14H56zm12-20h120v12H68zm12-68h20v58H80zm38 0h20v58h-20zm38 0h20v58h-20zM56 84l72-36 72 36v10H56z" fill="#FFFFFF"/>
-  <circle cx="194" cy="66" r="24" fill="#FBBF24"/>
-  <text x="194" y="75" text-anchor="middle" font-family="-apple-system, sans-serif" font-weight="800" font-size="26" fill="#1E1B4B">8</text>
+  <rect width="256" height="256" rx="56" fill="url(#portalBg)"/>
+  <path d="M128 52L44 92l84 40 68-32.4V152h16V92L128 52zm-52 62.8v36.4c0 18 23.3 32.8 52 32.8s52-14.8 52-32.8v-36.4l-52 24.8-52-24.8z" fill="#FFFFFF"/>
+  <circle cx="196" cy="192" r="26" fill="#FBBF24"/>
+  <text x="196" y="202" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="900" font-size="28" fill="#1E1B4B">8</text>
 </svg>

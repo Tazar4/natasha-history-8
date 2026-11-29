@@ -1,10 +1,10 @@
 {
-  "name": "История 8 класс — Тренажёр для Наташи",
-  "short_name": "История 8 кл",
-  "description": "Интерактивная подготовка к контрольной по истории Нового времени (Мединский, Чубарьян, 8 класс)",
+  "name": "Учебный портал Наташи · 8 класс",
+  "short_name": "Учёба · Наташа",
+  "description": "Единый интерактивный портал подготовки к контрольным по всем предметам (8 класс)",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F8FAFC",
+  "background_color": "#F6F8FC",
   "theme_color": "#4F46E5",
   "orientation": "any",
   "icons": [

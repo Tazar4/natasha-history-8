@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Экспресс-пособие по алгебре (8 класс): Квадратные корни — Для Наташи</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    line-height: 1.34;
+    font-size: 11.8px;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 9mm 11mm 8mm 11mm;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Math Typography */
+  .m {
+    font-family: "Times New Roman", "STIX Two Math", Georgia, serif;
+    font-size: 1.08em;
+    white-space: nowrap;
+    letter-spacing: 0.1px;
+    text-transform: none;
+  }
+  .m-big {
+    font-family: "Times New Roman", "STIX Two Math", Georgia, serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-transform: none;
+  }
+  .m-xl {
+    font-family: "Times New Roman", "STIX Two Math", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-transform: none;
+  }
+  .m i, .m-big i, .m-xl i {
+    font-style: italic;
+  }
+  .m sup, .m-big sup, .m-xl sup {
+    font-size: 0.72em;
+    line-height: 0;
+    position: relative;
+    top: -0.36em;
+  }
+  .m sub, .m-big sub, .m-xl sub {
+    font-size: 0.72em;
+    line-height: 0;
+    position: relative;
+    bottom: -0.22em;
+  }
+
+  /* Crisp Vector Radical (Square Root) */
+  .rt {
+    display: inline-flex;
+    align-items: stretch;
+    vertical-align: baseline;
+    white-space: nowrap;
+    margin: 0 1px;
+  }
+  .rt-sym {
+    display: inline-block;
+    width: 0.62em;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .rt-sym svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .rt-body {
+    display: inline-block;
+    border-top: 1.25px solid currentColor;
+    padding: 2px 2.5px 0 1.5px;
+    line-height: 1.22;
+  }
+  .m-big .rt-body, .m-xl .rt-body {
+    border-top-width: 1.5px;
+  }
+  .rt-tall {
+    vertical-align: middle;
+  }
+  .rt-tall .rt-sym {
+    width: 0.8em;
+  }
+  .rt-tall .rt-body {
+    padding: 2.5px 3px 1px 2px;
+  }
+
+  /* Crisp Fraction */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    line-height: 1.08;
+    font-size: 0.92em;
+  }
+  .frac .num {
+    border-bottom: 1.2px solid currentColor;
+    padding: 0 3px 1.5px 3px;
+    text-align: center;
+    width: 100%;
+  }
+  .frac .den {
+    padding: 1.5px 3px 0 3px;
+    text-align: center;
+    width: 100%;
+  }
+
+  /* Header Bar */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 6px;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .topic-badge {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #fff;
+    font-weight: 800;
+    font-size: 10.2px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .topic-badge.teal { background: linear-gradient(135deg, #0d9488, #14b8a6); }
+  .topic-badge.amber { background: linear-gradient(135deg, #d97706, #f59e0b); }
+  .topic-badge.purple { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+  .topic-badge.rose { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+  .topic-badge.emerald { background: linear-gradient(135deg, #059669, #10b981); }
+  .topic-badge.slate { background: linear-gradient(135deg, #334155, #475569); }
+
+  .page-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+  }
+  .timer-pill {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-size: 10.2px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 16px;
+    white-space: nowrap;
+  }
+
+  /* Timeline strip on Page 1 */
+  .roadmap-strip {
+    background: linear-gradient(90deg, #eef2ff 0%, #f0fdf4 50%, #fef3c7 100%);
+    border: 1.5px solid #c7d2fe;
+    border-radius: 10px;
+    padding: 6px 9px;
+    margin-bottom: 6px;
+  }
+  .roadmap-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .roadmap-title {
+    font-weight: 800;
+    font-size: 11px;
+    color: #312e81;
+  }
+  .roadmap-steps {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+  .rm-step {
+    background: rgba(255,255,255,0.92);
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3.5px 4px;
+    text-align: center;
+    font-size: 9.3px;
+    line-height: 1.2;
+  }
+  .rm-step b {
+    display: block;
+    color: #1e1b4b;
+    font-size: 9.8px;
+  }
+  .rm-step span {
+    color: #475569;
+  }
+
+  /* Core Idea Box */
+  .main-idea {
+    background: #eff6ff;
+    border-left: 5px solid #3b82f6;
+    border-radius: 6px 10px 10px 6px;
+    padding: 7px 11px;
+    margin-bottom: 7px;
+  }
+  .main-idea.teal { background: #f0fdfa; border-left-color: #0d9488; }
+  .main-idea.amber { background: #fffbeb; border-left-color: #d97706; }
+  .main-idea.purple { background: #f5f3ff; border-left-color: #7c3aed; }
+  .main-idea.rose { background: #fff1f2; border-left-color: #e11d48; }
+  .main-idea.emerald { background: #ecfdf5; border-left-color: #059669; }
+
+  .main-idea-label {
+    font-size: 9.8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #1d4ed8;
+    margin-bottom: 2px;
+  }
+  .main-idea.teal .main-idea-label { color: #0f766e; }
+  .main-idea.amber .main-idea-label { color: #b45309; }
+  .main-idea.purple .main-idea-label { color: #6d28d9; }
+  .main-idea.rose .main-idea-label { color: #be123c; }
+  .main-idea.emerald .main-idea-label { color: #047857; }
+
+  .main-idea-text {
+    font-size: 12px;
+    color: #0f172a;
+    font-weight: 500;
+  }
+
+  /* Visual Card */
+  .visual-card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+  }
+  .section-subtitle {
+    font-size: 10.8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #334155;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Grid helpers */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+
+  /* Formula banner */
+  .formula-banner {
+    background: #ffffff;
+    border: 2px solid #c7d2fe;
+    border-radius: 10px;
+    padding: 7px 10px;
+    text-align: center;
+    margin-bottom: 7px;
+  }
+  .formula-banner.teal { border-color: #99f6e4; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); }
+  .formula-banner.amber { border-color: #fde68a; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); }
+  .formula-banner.purple { border-color: #ddd6fe; background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%); }
+
+  /* Card inside visual-card */
+  .info-card {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 7px 9px;
+  }
+  .info-card.blue { border-color: #93c5fd; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 35%); }
+  .info-card.teal { border-color: #5eead4; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 35%); }
+  .info-card.amber { border-color: #fcd34d; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 35%); }
+  .info-card.purple { border-color: #c4b5fd; background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 35%); }
+  .info-card.rose { border-color: #fda4af; background: linear-gradient(180deg, #fff1f2 0%, #ffffff 35%); }
+  .info-card.emerald { border-color: #6ee7b7; background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 35%); }
+
+  .card-head {
+    font-weight: 800;
+    font-size: 11.4px;
+    color: #0f172a;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pill-tag {
+    font-size: 9px;
+    font-weight: 800;
+    padding: 1.5px 6px;
+    border-radius: 10px;
+    background: #e0e7ff;
+    color: #3730a3;
+    text-transform: uppercase;
+  }
+  .pill-tag.teal { background: #ccfbf1; color: #115e59; }
+  .pill-tag.amber { background: #fef3c7; color: #92400e; }
+  .pill-tag.rose { background: #ffe4e6; color: #9f1239; }
+  .pill-tag.emerald { background: #d1fae5; color: #065f46; }
+  .pill-tag.purple { background: #ede9fe; color: #5b21b6; }
+
+  /* Squares mini-table */
+  .sq-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .sq-pill {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 2px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+  .sq-pill b {
+    display: block;
+    color: #4f46e5;
+    font-size: 10.8px;
+  }
+
+  /* Example pill */
+  .ex-line {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 4px 7px;
+    margin-top: 4px;
+    font-size: 11.3px;
+  }
+  .ex-line.highlight {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+  }
+
+  /* Step number badge */
+  .step-num {
+    display: inline-block;
+    background: #4f46e5;
+    color: #fff;
+    font-weight: 800;
+    font-size: 9.2px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-right: 4px;
+  }
+  .step-num.teal { background: #0d9488; }
+  .step-num.amber { background: #d97706; }
+  .step-num.purple { background: #7c3aed; }
+  .step-num.rose { background: #e11d48; }
+
+  /* Tables */
+  table.clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  table.clean-table th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 800;
+    text-align: left;
+    padding: 4.5px 7px;
+    border: 1px solid #cbd5e1;
+    font-size: 10.3px;
+    text-transform: uppercase;
+  }
+  table.clean-table td {
+    padding: 4.5px 7px;
+    border: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+
+  /* Trap / Warning Box */
+  .traps-box {
+    background: #fff1f2;
+    border: 1.5px solid #fecdd3;
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin-bottom: 7px;
+  }
+  .traps-title {
+    font-size: 10.6px;
+    font-weight: 800;
+    color: #be123c;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .traps-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 7px;
+  }
+  .trap-item {
+    background: #ffffff;
+    border: 1px solid #fda4af;
+    border-radius: 7px;
+    padding: 5.5px 7.5px;
+    font-size: 10.8px;
+    line-height: 1.3;
+  }
+  .trap-item .trap-head {
+    color: #9f1239;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .bad { color: #dc2626; font-weight: 700; text-decoration: line-through; }
+  .good { color: #15803d; font-weight: 700; }
+
+  /* Mini Practice Box */
+  .practice-box {
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 7px 10px;
+  }
+  .practice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .practice-title {
+    font-size: 10.8px;
+    font-weight: 800;
+    color: #15803d;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .practice-hint {
+    font-size: 10px;
+    color: #166534;
+    font-style: italic;
+  }
+  .practice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 7px;
+  }
+  .practice-task {
+    background: #ffffff;
+    border: 1px solid #86efac;
+    border-radius: 7px;
+    padding: 6px 8px;
+    font-size: 10.9px;
+    line-height: 1.36;
+  }
+  .lvl-tag {
+    display: inline-block;
+    font-size: 8.8px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+  }
+  .lvl-1 { background: #dcfce7; color: #166534; }
+  .lvl-2 { background: #fef9c3; color: #854d0e; }
+  .lvl-3 { background: #fee2e2; color: #991b1b; }
+
+  /* Exam Page Styling */
+  .exam-task {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 7px 10px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .exam-task.adv {
+    border-color: #c4b5fd;
+    background: linear-gradient(90deg, #faf5ff 0%, #ffffff 30%);
+  }
+  .exam-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #4f46e5;
+    color: #fff;
+    font-weight: 800;
+    font-size: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .exam-task.adv .exam-num {
+    background: #7c3aed;
+  }
+  .exam-body {
+    flex: 1;
+    font-size: 11.6px;
+  }
+  .exam-ans-box {
+    width: 148px;
+    border-bottom: 1.5px dashed #94a3b8;
+    font-size: 9.5px;
+    color: #94a3b8;
+    padding-bottom: 10px;
+    flex-shrink: 0;
+  }
+
+  /* Checklist box */
+  .checklist-box {
+    background: #fffbeb;
+    border: 1.5px solid #fde68a;
+    border-radius: 10px;
+    padding: 7px 10px;
+  }
+
+  /* Answers page */
+  .ans-block {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 5.5px 8px;
+    font-size: 10.6px;
+    line-height: 1.35;
+  }
+  .ans-block h4 {
+    font-size: 10.5px;
+    color: #1e293b;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  /* Cheat sheet bar on page 7 */
+  .mega-cheat {
+    background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%);
+    border: 1.5px solid #a5b4fc;
+    border-radius: 10px;
+    padding: 7px 10px;
+  }
+
+  /* Footer */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.6px;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+    margin-top: 4px;
+  }
+
+  .hit-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-top: 5px;
+  }
+  .hit-pill {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3.5px 4px;
+    text-align: center;
+    font-size: 10.6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== СТРАНИЦА 1 ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge">Блок 1 • п. 11–14</span>
+        <span class="page-title">База: ОДЗ, уравнение <span class="m"><i>x</i><sup>2</sup> = <i>a</i></span> и график <span class="m"><i>y</i> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>x</i></span></span></span></span>
+      </div>
+      <span class="timer-pill">⏱ 0–8 мин (8 мин)</span>
+    </div>
+
+    <div class="roadmap-strip">
+      <div class="roadmap-top">
+        <span class="roadmap-title">🗺 План подготовки для Наташи (60 минут — все темы 8 класса)</span>
+        <span style="font-size: 9.8px; color: #4338ca; font-weight: 700;">Алгебра • Глава II «Квадратные корни»</span>
+      </div>
+      <div class="roadmap-steps">
+        <div class="rm-step"><b>1. База и <i>x</i>²=<i>a</i></b><span>0–8 мин</span></div>
+        <div class="rm-step"><b>2. × и ÷ корней</b><span>8–18 мин</span></div>
+        <div class="rm-step"><b>3. Степень и |<i>x</i>|</b><span>18–28 мин</span></div>
+        <div class="rm-step"><b>4. Вынос / Внос</b><span>28–38 мин</span></div>
+        <div class="rm-step"><b>5. ФСУ и дроби</b><span>38–50 мин</span></div>
+        <div class="rm-step" style="border-color:#86efac; background:#f0fdf4;"><b style="color:#15803d;">6. Мини-тест</b><span>50–60 мин</span></div>
+      </div>
+    </div>
+
+    <div class="main-idea">
+      <div class="main-idea-label">Главное правило (определение арифметического квадратного корня)</div>
+      <div class="main-idea-text">
+        <span class="m-big"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> = <i>b</i></span> &nbsp;означает ровно два условия одновременно: &nbsp;<b>1)</b> <span class="m"><b><i>b</i> ≥ 0</b></span> (сам корень никогда не отрицательный!) &nbsp;и &nbsp;<b>2)</b> <span class="m"><b><i>b</i><sup>2</sup> = <i>a</i></b></span>.<br>
+        А выражение <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span></span> имеет смысл <b>только при <span class="m"><i>a</i> ≥ 0</span></b> — из отрицательного числа корень извлечь нельзя!
+      </div>
+    </div>
+
+    <div class="visual-card">
+      <div class="section-subtitle">📌 Шпаргалка: квадраты от 11 до 20 (выпиши на полях черновика!)</div>
+      <div class="sq-grid">
+        <div class="sq-pill">11²<b>121</b></div>
+        <div class="sq-pill">12²<b>144</b></div>
+        <div class="sq-pill">13²<b>169</b></div>
+        <div class="sq-pill">14²<b>196</b></div>
+        <div class="sq-pill">15²<b>225</b></div>
+        <div class="sq-pill">16²<b>256</b></div>
+        <div class="sq-pill">17²<b>289</b></div>
+        <div class="sq-pill">18²<b>324</b></div>
+        <div class="sq-pill">19²<b>361</b></div>
+        <div class="sq-pill">20²<b>400</b></div>
+      </div>
+    </div>
+
+    <div class="visual-card">
+      <div class="section-subtitle">📐 Три случая уравнения <span class="m"><i>x</i><sup>2</sup> = <i>a</i></span> и два главных графика</div>
+      <div class="grid-2" style="grid-template-columns: 1.15fr 0.85fr;">
+        <div class="info-card blue">
+          <div class="card-head">Уравнение <span class="m"><i>x</i><sup>2</sup> = <i>a</i></span> <span class="pill-tag">п. 12</span></div>
+          <table class="clean-table" style="margin-top:4px;">
+            <tr>
+              <th style="width:24%;">Число <span class="m"><i>a</i></span></th>
+              <th style="width:36%;">Сколько корней</th>
+              <th>Пример</th>
+            </tr>
+            <tr>
+              <td><b><i>a</i> &lt; 0</b></td>
+              <td><b style="color:#dc2626;">Корней нет</b></td>
+              <td><span class="m"><i>x</i><sup>2</sup> = −9</span> → нет корней</td>
+            </tr>
+            <tr>
+              <td><b><i>a</i> = 0</b></td>
+              <td><b>Один корень</b> (<span class="m"><i>x</i> = 0</span>)</td>
+              <td><span class="m"><i>x</i><sup>2</sup> = 0</span> → <span class="m"><i>x</i> = 0</span></td>
+            </tr>
+            <tr>
+              <td><b><i>a</i> &gt; 0</b></td>
+              <td><b style="color:#15803d;">ДВА корня!</b><br><span class="m"><i>x</i><sub>1</sub> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span>, <i>x</i><sub>2</sub> = −<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span></span></td>
+              <td>
+                <span class="m"><i>x</i><sup>2</sup> = 6,25</span> → <span class="m">2,5</span> и <span class="m">−2,5</span><br>
+                <span class="m"><i>x</i><sup>2</sup> = 2</span> → <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></span> и <span class="m">−<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></span>
+              </td>
+            </tr>
+          </table>
+          <div style="font-size:10.3px; color:#475569; margin-top:5px;">
+            <b>Геометрически:</b> прямая <span class="m"><i>y</i> = <i>a</i></span> при <span class="m"><i>a</i> &gt; 0</span> пересекает параболу <span class="m"><i>y</i> = <i>x</i><sup>2</sup></span> в <b>двух</b> симметричных точках <span class="m">−<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span></span> и <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span></span>.
+          </div>
+        </div>
+
+        <div class="info-card teal" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="card-head">График <span class="m"><i>y</i> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>x</i></span></span></span> <span class="pill-tag teal">п. 14</span></div>
+          <svg viewBox="0 0 240 120" width="100%" height="112" style="background:#fff; border-radius:6px; border:1px solid #e2e8f0;">
+            <!-- Grid -->
+            <g stroke="#e2e8f0" stroke-width="0.8">
+              <line x1="25" y1="20" x2="225" y2="20"/>
+              <line x1="25" y1="45" x2="225" y2="45"/>
+              <line x1="25" y1="70" x2="225" y2="70"/>
+              <line x1="25" y1="95" x2="225" y2="95"/>
+              <line x1="50" y1="12" x2="50" y2="105"/>
+              <line x1="90" y1="12" x2="90" y2="105"/>
+              <line x1="130" y1="12" x2="130" y2="105"/>
+              <line x1="170" y1="12" x2="170" y2="105"/>
+              <line x1="210" y1="12" x2="210" y2="105"/>
+            </g>
+            <!-- Axes -->
+            <line x1="20" y1="95" x2="230" y2="95" stroke="#334155" stroke-width="1.4"/>
+            <line x1="30" y1="108" x2="30" y2="10" stroke="#334155" stroke-width="1.4"/>
+            <polygon points="232,95 225,92 225,98" fill="#334155"/>
+            <polygon points="30,8 27,15 33,15" fill="#334155"/>
+            <text x="225" y="108" font-size="10" font-style="italic" fill="#334155">x</text>
+            <text x="16" y="16" font-size="10" font-style="italic" fill="#334155">y</text>
+            <text x="21" y="106" font-size="9" fill="#64748b">0</text>
+            <!-- Curve y = sqrt(x): (0,0)->(30,95), (1,1)->(50,70), (4,2)->(110,45), (9,3)->(210,20) -->
+            <path d="M 30 95 Q 36 78 50 70 Q 75 55 110 45 Q 155 31 210 20" fill="none" stroke="#0d9488" stroke-width="2.6"/>
+            <!-- Points -->
+            <circle cx="30" cy="95" r="3" fill="#0d9488"/>
+            <circle cx="50" cy="70" r="3" fill="#0d9488"/>
+            <circle cx="110" cy="45" r="3" fill="#0d9488"/>
+            <circle cx="210" cy="20" r="3" fill="#0d9488"/>
+            <text x="53" y="80" font-size="9" fill="#0f766e" font-weight="700">(1; 1)</text>
+            <text x="112" y="55" font-size="9" fill="#0f766e" font-weight="700">(4; 2)</text>
+            <text x="184" y="34" font-size="9" fill="#0f766e" font-weight="700">(9; 3)</text>
+            <text x="42" y="22" font-size="10" fill="#0f766e" font-weight="800">y = √x (x ≥ 0, y ≥ 0)</text>
+          </svg>
+          <div style="font-size:10.2px; color:#334155; margin-top:4px;">
+            <b>Проверка точки:</b> <span class="m"><i>A</i>(16; 4)</span> — <b style="color:#15803d;">да</b> (<span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">16</span></span> = 4</span>).<br>
+            Точка <span class="m"><i>B</i>(16; −4)</span> — <b style="color:#dc2626;">нет</b> (ветвь только выше оси <span class="m"><i>x</i></span>).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual-card">
+      <div class="section-subtitle">⚡ 3 базовых умения из начала главы (часто идут первыми номерами)</div>
+      <div class="grid-3">
+        <div class="info-card">
+          <div class="card-head">1. Возведение в квадрат</div>
+          <div style="font-size:11px;">При <span class="m"><i>a</i> ≥ 0</span>: <span class="m"><b>(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span>)<sup>2</sup> = <i>a</i></b></span></div>
+          <div class="ex-line"><span class="m">(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">7</span></span>)<sup>2</sup> = 7</span></div>
+          <div class="ex-line highlight"><span class="m">(2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span>)<sup>2</sup> = 2<sup>2</sup>·3 = 4·3 = <b>12</b></span></div>
+        </div>
+        <div class="info-card">
+          <div class="card-head">2. Когда имеет смысл (ОДЗ)</div>
+          <div style="font-size:11px;">Всё, что под корнем, должно быть <b>≥ 0</b>.</div>
+          <div class="ex-line">Пример: <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2<i>x</i> − 6</span></span></span></div>
+          <div class="ex-line highlight"><span class="m">2<i>x</i> − 6 ≥ 0 ⇒ 2<i>x</i> ≥ 6 ⇒ <b><i>x</i> ≥ 3</b></span></div>
+        </div>
+        <div class="info-card">
+          <div class="card-head">3. Между какими целыми?</div>
+          <div style="font-size:11px;">Зажми число между ближайшими квадратами:</div>
+          <div class="ex-line">Где лежит <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">30</span></span></span>?</div>
+          <div class="ex-line highlight"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">25</span></span> &lt; <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">30</span></span> &lt; <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">36</span></span></span> ⇒ между <b>5 и 6</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="traps-box">
+      <div class="traps-title">⚠️ Главные ловушки блока 1</div>
+      <div class="traps-list">
+        <div class="trap-item">
+          <span class="trap-head">Корень ≠ Уравнение</span>
+          <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">25</span></span> = 5</span> (только плюс!).<br>
+          А у <span class="m"><i>x</i><sup>2</sup> = 25</span> два ответа: <span class="good">5 и −5</span>.
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Забытый квадрат перед корнем</span>
+          <span class="m">(2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span>)<sup>2</sup></span>: <span class="bad">2 · 3 = 6</span><br>
+          Верно: <span class="good">2<sup>2</sup> · 3 = 4 · 3 = 12</span>.
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Минус под корнем в ОДЗ</span>
+          При делении неравенства на минус (напр. <span class="m">−3<i>x</i> ≥ −12</span>) знак <b>переворачивается</b>: <span class="good"><i>x</i> ≤ 4</span>!
+        </div>
+      </div>
+    </div>
+
+    <div class="practice-box">
+      <div class="practice-header">
+        <span class="practice-title">✏️ Мини-разминка (3 минуты)</span>
+        <span class="practice-hint">Ответы для самопроверки — на странице 7</span>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-task">
+          <span class="lvl-tag lvl-1">База</span><br>
+          Реши уравнения:<br>
+          а) <span class="m"><i>x</i><sup>2</sup> = 121</span>;<br>
+          б) <span class="m"><i>x</i><sup>2</sup> = 11</span>; &nbsp;в) <span class="m"><i>x</i><sup>2</sup> = −16</span>.
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-2">Средний</span><br>
+          1) Вычисли: <span class="m">(3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span>)<sup>2</sup> − 5</span>.<br>
+          2) Между какими соседними целыми числами лежит <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">40</span></span></span>?
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-3">Сложный</span><br>
+          1) При каких <span class="m"><i>x</i></span> имеет смысл <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">12 − 3<i>x</i></span></span></span>?<br>
+          2) Принадлежит ли <span class="m"><i>A</i>(25; −5)</span> графику <span class="m"><i>y</i> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>x</i></span></span></span>?
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Экспресс-пособие по алгебре • 8 класс • Для Наташи</span>
+    <span>Страница 1 из 7</span>
+  </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 2 ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge teal">Блок 2 • п. 15</span>
+        <span class="page-title">Корень из произведения и дроби (умножение и деление)</span>
+      </div>
+      <span class="timer-pill">⏱ 8–18 мин (10 мин)</span>
+    </div>
+
+    <div class="main-idea teal">
+      <div class="main-idea-label">Главная идея</div>
+      <div class="main-idea-text">
+        Умножение и деление <b>дружат</b> с квадратным корнем! Можно <b>разбивать</b> один большой корень на несколько маленьких — или наоборот, <b>склеивать</b> «неудобные» корни под один общий знак, чтобы внутри всё красиво сократилось.
+      </div>
+    </div>
+
+    <div class="formula-banner teal">
+      <div class="grid-2">
+        <div style="border-right: 1.5px dashed #99f6e4; padding-right:8px;">
+          <div style="font-size:10px; font-weight:800; color:#0f766e; text-transform:uppercase; margin-bottom:3px;">Теорема 1 • Произведение (<span class="m"><i>a</i> ≥ 0, <i>b</i> ≥ 0</span>)</div>
+          <div class="m-xl" style="color:#0f172a;">
+            <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i> · <i>b</i></span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> · <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>b</i></span></span>
+          </div>
+          <div style="font-size:10.3px; color:#475569; margin-top:2px;">Работает и для 3, 4 множителей, и в обратную сторону!</div>
+        </div>
+        <div style="padding-left:8px;">
+          <div style="font-size:10px; font-weight:800; color:#0f766e; text-transform:uppercase; margin-bottom:3px;">Теорема 2 • Дробь (<span class="m"><i>a</i> ≥ 0, <i>b</i> &gt; 0</span>)</div>
+          <div class="m-xl" style="color:#0f172a;">
+            <span class="rt rt-tall"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><span class="frac"><span class="num"><i>a</i></span><span class="den"><i>b</i></span></span></span></span> = <span class="frac"><span class="num"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span></span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>b</i></span></span></span></span>
+          </div>
+          <div style="font-size:10.3px; color:#475569; margin-top:2px;">И наоборот: <span class="m"><span class="frac"><span class="num"><span class="rt rt-tall"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span></span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>b</i></span></span></span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><span class="frac"><span class="num"><i>a</i></span><span class="den"><i>b</i></span></span></span></span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual-card">
+      <div class="section-subtitle">🛠 4 главных приёма вычисления (как решать без калькулятора и без столбика)</div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="info-card teal">
+          <div class="card-head"><span><span class="step-num teal">1</span> Удобные числа и десятичные дроби</span></div>
+          <div style="font-size:11px; color:#334155;">Если каждый множитель — уже квадрат, просто извлекай по очереди:</div>
+          <div class="ex-line highlight">
+            <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">64 · 0,04</span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">64</span></span> · <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">0,04</span></span> = 8 · 0,2 = <b>1,6</b></span>
+          </div>
+          <div style="font-size:10.2px; color:#475569; margin-top:4px;">
+            💡 <b>Лайфхак с запятой:</b> после извлечения корня знаков после запятой становится ровно <b>в 2 раза меньше</b> (<span class="m">0,04</span> → 2 знака ⇒ <span class="m">0,2</span> → 1 знак; <span class="m">0,0009</span> → 4 знака ⇒ <span class="m">0,03</span> → 2 знака).
+          </div>
+        </div>
+
+        <div class="info-card blue">
+          <div class="card-head"><span><span class="step-num">2</span> Большое произведение (без столбика!)</span></div>
+          <div style="font-size:11px; color:#334155;">НЕ перемножай в столбик! Разбей числа на квадраты и одинаковые «хвостики»:</div>
+          <div class="ex-line highlight">
+            <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">32 · 98</span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">(16·2)·(49·2)</span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">16 · 49 · 4</span></span></span><br>
+            <span class="m">= 4 · 7 · 2 = <b>56</b></span>
+          </div>
+          <div style="font-size:10.2px; color:#475569; margin-top:4px;">
+            💡 Пара одинаковых хвостиков (<span class="m">2 · 2 = 4</span>) сама превращается в квадрат!
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card purple">
+          <div class="card-head"><span><span class="step-num purple">3</span> Смешанные числа и обыкновенные дроби</span></div>
+          <div style="font-size:11px; color:#334155;">Обычную дробь извлекаем сверху и снизу. <b>Смешанное число</b> сначала переводим в неправильную дробь!</div>
+          <div class="ex-line">
+            <span class="m"><span class="rt rt-tall"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><span class="frac"><span class="num">36</span><span class="den">169</span></span></span></span> = <span class="frac"><span class="num"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">36</span></span></span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">169</span></span></span></span> = <b><span class="frac"><span class="num">6</span><span class="den">13</span></span></b></span>
+          </div>
+          <div class="ex-line highlight">
+            <span class="m"><span class="rt rt-tall"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">1<span class="frac"><span class="num">9</span><span class="den">16</span></span></span></span> = <span class="rt rt-tall"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><span class="frac"><span class="num">25</span><span class="den">16</span></span></span></span> = <span class="frac"><span class="num">5</span><span class="den">4</span></span> = <b>1,25</b></span>
+          </div>
+        </div>
+
+        <div class="info-card amber">
+          <div class="card-head"><span><span class="step-num amber">4</span> «Склейка» плохих корней и разность квадратов</span></div>
+          <div style="font-size:11px; color:#334155;">Если корни по отдельности не извлекаются — объедини их под один корень:</div>
+          <div class="ex-line">
+            <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> · <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">8</span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">16</span></span> = <b>4</b></span> &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="m"><span class="frac"><span class="num"><span class="rt rt-tall"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">75</span></span></span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><span class="frac"><span class="num">75</span><span class="den">3</span></span></span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">25</span></span> = <b>5</b></span>
+          </div>
+          <div class="ex-line highlight">
+            <b>Хит на «5»:</b> <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">17<sup>2</sup> − 8<sup>2</sup></span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">(17−8)(17+8)</span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">9 · 25</span></span> = 3·5 = <b>15</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="traps-box">
+      <div class="traps-title">⚠️ Главные ловушки блока 2 (на этом чаще всего теряют баллы!)</div>
+      <div class="traps-list">
+        <div class="trap-item">
+          <span class="trap-head">ЗАПРЕТ на «+» и «−»!</span>
+          <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">9 + 16</span></span></span>: <span class="bad">3 + 4 = 7</span><br>
+          Сначала сложить: <span class="good"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">25</span></span> = 5</span></span>!
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Смешанное число</span>
+          <span class="m"><span class="rt rt-tall"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">1<span class="frac"><span class="num">9</span><span class="den">16</span></span></span></span></span>: <span class="bad">1<span class="frac"><span class="num">3</span><span class="den">4</span></span></span> (ошибка!)<br>
+          Сначала в неправильную:<br><span class="good"><span class="m"><span class="rt rt-tall"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><span class="frac"><span class="num">25</span><span class="den">16</span></span></span></span> = <span class="frac"><span class="num">5</span><span class="den">4</span></span></span></span>
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Чётное число знаков</span>
+          <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">0,4</span></span></span> <span class="bad">= 0,2</span> (ложь, ведь <span class="m">0,2<sup>2</sup> = 0,04</span>!).<br>
+          <span class="good"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">0,04</span></span> = 0,2</span></span>, а <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">0,4</span></span></span> не извлекается!
+        </div>
+      </div>
+    </div>
+
+    <div class="practice-box">
+      <div class="practice-header">
+        <span class="practice-title">✏️ Мини-практика блока 2 (4 минуты)</span>
+        <span class="practice-hint">Ответы для самопроверки — на странице 7</span>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-task">
+          <span class="lvl-tag lvl-1">База</span><br>
+          Вычисли:<br>
+          а) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">0,49 · 169</span></span></span>;<br>
+          б) <span class="m"><span class="rt rt-tall"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2<span class="frac"><span class="num">1</span><span class="den">4</span></span></span></span></span>.
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-2">Средний</span><br>
+          Вычисли без столбика:<br>
+          а) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">27 · 12</span></span></span>;<br>
+          б) <span class="m"><span class="frac"><span class="num"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">98</span></span></span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></span></span></span>.
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-3">Сложный</span><br>
+          Вычисли хитрым способом (через разность квадратов):<br>
+          <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">13<sup>2</sup> − 12<sup>2</sup></span></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Экспресс-пособие по алгебре • 8 класс • Для Наташи</span>
+    <span>Страница 2 из 7</span>
+  </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 3 ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge amber">Блок 3 • п. 16</span>
+        <span class="page-title">Квадратный корень из степени и главный секрет модуля</span>
+      </div>
+      <span class="timer-pill">⏱ 18–28 мин (10 мин)</span>
+    </div>
+
+    <div class="main-idea amber">
+      <div class="main-idea-label">Главная идея</div>
+      <div class="main-idea-text">
+        <b>Корень «съедает» квадрат, но ОБЯЗАТЕЛЬНО оставляет после себя модуль!</b> Почему? Потому что квадрат уничтожает знак минус, и корень всегда обязан выдать неотрицательный результат (<span class="m">≥ 0</span>).
+      </div>
+    </div>
+
+    <div class="formula-banner amber">
+      <div style="font-size:10px; font-weight:800; color:#b45309; text-transform:uppercase; margin-bottom:4px;">Главное тождество (работает при ЛЮБОМ значении <span class="m"><i>x</i></span>)</div>
+      <div class="m-xl" style="color:#0f172a;">
+        <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>x</i><sup>2</sup></span></span> = |<i>x</i>|
+        &nbsp;&nbsp;&nbsp;⟹&nbsp;&nbsp;&nbsp;
+        |<i>x</i>| = <i>x</i> <span style="font-size:12px; font-weight:500;">(если <i>x</i> ≥ 0)</span> &nbsp;&nbsp;или&nbsp;&nbsp; −<i>x</i> <span style="font-size:12px; font-weight:500;">(если <i>x</i> &lt; 0)</span>
+      </div>
+      <div style="font-size:11px; color:#475569; margin-top:4px;">
+        Проверь на числах: &nbsp;<span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5<sup>2</sup></span></span> = |5| = <b>5</b></span> &nbsp;&nbsp;и&nbsp;&nbsp; <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">(−6)<sup>2</sup></span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">36</span></span> = |−6| = <b>6</b></span> (а не −6!).
+      </div>
+    </div>
+
+    <div class="visual-card">
+      <div class="section-subtitle">🧭 Алгоритм извлечения корня из чётной степени за 3 шага</div>
+      <div class="grid-3" style="margin-bottom:8px;">
+        <div class="info-card amber">
+          <div class="card-head"><span><span class="step-num amber">1</span> Подели степень на 2</span></div>
+          <div style="font-size:11px;">Убери корень, раздели показатель чётной степени пополам и <b>поставь модуль</b>:</div>
+          <div class="ex-line highlight">
+            <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i><sup>16</sup></span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">(<i>a</i><sup>8</sup>)<sup>2</sup></span></span> = <b>|<i>a</i><sup>8</sup>|</b></span><br>
+            <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i><sup>6</sup></span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">(<i>a</i><sup>3</sup>)<sup>2</sup></span></span> = <b>|<i>a</i><sup>3</sup>|</b></span>
+          </div>
+        </div>
+
+        <div class="info-card emerald">
+          <div class="card-head"><span><span class="step-num" style="background:#059669;">2</span> Новая степень ЧЁТНАЯ?</span></div>
+          <div style="font-size:11px;">Чётная степень (<span class="m"><i>a</i><sup>2</sup>, <i>a</i><sup>4</sup>, <i>a</i><sup>8</sup>...</span>) <b>всегда ≥ 0</b>. Условие на знак даже не нужно — просто снимаем модуль!</div>
+          <div class="ex-line highlight">
+            <span class="m">|<i>a</i><sup>8</sup>| = <b><i>a</i><sup>8</sup></b></span> (при любом <span class="m"><i>a</i></span>)<br>
+            <span class="m">|<i>x</i><sup>4</sup>| = <b><i>x</i><sup>4</sup></b></span> (при любом <span class="m"><i>x</i></span>)
+          </div>
+        </div>
+
+        <div class="info-card rose">
+          <div class="card-head"><span><span class="step-num rose">3</span> Новая степень НЕЧЁТНАЯ?</span></div>
+          <div style="font-size:11px;">Ищи в условии задачи знак буквы!
+            <br>• Если <span class="m"><i>a</i> ≥ 0</span> → знак <b>не меняем</b>.
+            <br>• Если <span class="m"><i>a</i> &lt; 0</span> → ставим <b>минус</b>!
+          </div>
+          <div class="ex-line highlight">
+            При <span class="m"><i>a</i> ≥ 0</span>: <span class="m">|<i>a</i><sup>3</sup>| = <b><i>a</i><sup>3</sup></b></span><br>
+            При <span class="m"><i>a</i> &lt; 0</span>: <span class="m">|<i>a</i><sup>3</sup>| = <b>−<i>a</i><sup>3</sup></b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-subtitle" style="margin-top:4px;">📋 Таблица разбора типовых примеров из самостоятельных</div>
+      <table class="clean-table">
+        <tr>
+          <th style="width:28%;">Задание</th>
+          <th style="width:26%;">Шаг 1 (с модулем)</th>
+          <th style="width:26%;">Проверка знака внутри</th>
+          <th style="width:20%;">Итоговый ответ</th>
+        </tr>
+        <tr>
+          <td><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3<sup>4</sup> · 5<sup>2</sup></span></span></span></td>
+          <td><span class="m">|3<sup>2</sup>| · |5|</span></td>
+          <td>Числа положительные</td>
+          <td><span class="m">9 · 5 = <b>45</b></span></td>
+        </tr>
+        <tr>
+          <td><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>b</i><sup>12</sup></span></span></span></td>
+          <td><span class="m">|<i>b</i><sup>6</sup>|</span></td>
+          <td>Степень 6 — чётная (≥ 0 всегда)</td>
+          <td><span class="m"><b><i>b</i><sup>6</sup></b></span></td>
+        </tr>
+        <tr>
+          <td><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">49<i>c</i><sup>6</sup></span></span></span>, где <span class="m"><i>c</i> &lt; 0</span></td>
+          <td><span class="m">7 · |<i>c</i><sup>3</sup>|</span></td>
+          <td><span class="m"><i>c</i> &lt; 0</span> ⇒ <span class="m"><i>c</i><sup>3</sup> &lt; 0</span> (минус!)</td>
+          <td><span class="m"><b>−7<i>c</i><sup>3</sup></b></span></td>
+        </tr>
+        <tr>
+          <td><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">(<i>x</i> − 5)<sup>2</sup></span></span></span>, где <span class="m"><i>x</i> &lt; 5</span></td>
+          <td><span class="m">|<i>x</i> − 5|</span></td>
+          <td>Подставь <span class="m"><i>x</i> = 0</span>: <span class="m">0 − 5 = −5 &lt; 0</span></td>
+          <td><span class="m">−(<i>x</i> − 5) = <b>5 − <i>x</i></b></span></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="traps-box">
+      <div class="traps-title">⚠️ Главные ловушки блока 3</div>
+      <div class="traps-list">
+        <div class="trap-item">
+          <span class="trap-head">«Минус в ответе пугает!»</span>
+          Если <span class="m"><i>a</i> &lt; 0</span> (например, <span class="m"><i>a</i> = −2</span>), то <span class="m">−<i>a</i><sup>3</sup> = −(−8) = <b>+8</b></span>! Минус перед буквой делает число <b>положительным</b>.
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">«Делить степень на 2, а не извлекать!»</span>
+          <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i><sup>16</sup></span></span></span>: <span class="bad"><i>a</i><sup>4</sup></span> (взяли <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">16</span></span></span>!)<br>
+          Верно: <span class="good"><span class="m"><i>a</i><sup>16:2</sup> = <i>a</i><sup>8</sup></span></span>!
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Подстановка числа-помощника</span>
+          Не знаешь знак в <span class="m">|<i>x</i> − 5|</span> при <span class="m"><i>x</i> &lt; 5</span>? Просто подставь в уме <span class="m"><i>x</i> = 1</span>: <span class="m">1 − 5 = −4 &lt; 0</span> → меняй знаки!
+        </div>
+      </div>
+    </div>
+
+    <div class="practice-box">
+      <div class="practice-header">
+        <span class="practice-title">✏️ Мини-практика блока 3 (4 минуты)</span>
+        <span class="practice-hint">Ответы для самопроверки — на странице 7</span>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-task">
+          <span class="lvl-tag lvl-1">База</span><br>
+          Вычисли:<br>
+          <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">(−8)<sup>2</sup></span></span> + <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3<sup>4</sup></span></span></span>
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-2">Средний</span><br>
+          Упрости:<br>
+          а) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>x</i><sup>12</sup></span></span></span>;<br>
+          б) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>y</i><sup>6</sup></span></span></span>, если <span class="m"><i>y</i> &lt; 0</span>.
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-3">Сложный</span><br>
+          Упрости:<br>
+          а) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">25<i>a</i><sup>10</sup></span></span></span> при <span class="m"><i>a</i> &lt; 0</span>;<br>
+          б) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">(<i>b</i> − 4)<sup>2</sup></span></span></span> при <span class="m"><i>b</i> &lt; 4</span>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Экспресс-пособие по алгебре • 8 класс • Для Наташи</span>
+    <span>Страница 3 из 7</span>
+  </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 4 ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge purple">Блок 4 • п. 17</span>
+        <span class="page-title">Вынесение и внесение множителя. Сравнение корней</span>
+      </div>
+      <span class="timer-pill">⏱ 28–38 мин (10 мин)</span>
+    </div>
+
+    <div class="main-idea purple">
+      <div class="main-idea-label">Главная идея</div>
+      <div class="main-idea-text">
+        <b>Вынести из-под корня</b> = найти внутри самый большой квадрат и «выпустить» его наружу (так выражение становится проще).<br>
+        <b>Внести под корень</b> = возвести внешнее положительное число в квадрат и «загнать» его внутрь (идеально для сравнения чисел!).
+      </div>
+    </div>
+
+    <div class="visual-card">
+      <div class="section-subtitle">↔️ Две обратные операции (шаг за шагом)</div>
+      <div class="grid-2">
+        <div class="info-card purple">
+          <div class="card-head">📤 ВЫНЕСЕНИЕ из-под корня <span class="pill-tag purple">упрощаем</span></div>
+          <div style="font-size:11px; color:#334155;">Ищи внутри самый большой квадрат (<span class="m">4, 9, 16, 25, 36, 49, 64, 81, 100</span>):</div>
+          <div class="ex-line highlight">
+            <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">50</span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">25 · 2</span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">25</span></span> · <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> = <b>5<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></b></span>
+          </div>
+          <div class="ex-line">
+            <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">72</span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">36 · 2</span></span> = <b>6<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></b></span>
+          </div>
+          <div style="font-size:11px; color:#334155; margin-top:6px;"><b>Нечётная степень буквы (<span class="m"><i>a</i> ≥ 0</span>):</b> отщепи одну букву, чтобы осталась чётная степень!</div>
+          <div class="ex-line highlight">
+            <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i><sup>5</sup></span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i><sup>4</sup> · <i>a</i></span></span> = <b><i>a</i><sup>2</sup><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span></b></span> &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">12<i>b</i><sup>3</sup></span></span> = <b>2<i>b</i><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3<i>b</i></span></span></b></span>
+          </div>
+        </div>
+
+        <div class="info-card blue">
+          <div class="card-head">📥 ВНЕСЕНИЕ под корень <span class="pill-tag">сравниваем</span></div>
+          <div style="font-size:11px; color:#334155;">Чтобы загнать положительное число внутрь, <b>возведи его в квадрат</b> и умножь на то, что уже под корнем:</div>
+          <div class="ex-line highlight">
+            <span class="m">6<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">6<sup>2</sup> · 2</span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">36 · 2</span></span> = <b><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">72</span></span></b></span>
+          </div>
+          <div style="font-size:11px; color:#334155; margin-top:6px;"><b>Как сравнивать числа с корнями:</b> загоняем всё под корень и сравниваем подкоренные числа!</div>
+          <div class="ex-line">
+            Сравним <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">50</span></span></span> и <span class="m">6<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></span>:<br>
+            <span class="m">6<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">72</span></span></span>. Так как <span class="m">50 &lt; 72</span>, то <b><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">50</span></span> &lt; 6<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></span></b>.
+          </div>
+          <div class="ex-line" style="background:#fff1f2; border-color:#fecdd3;">
+            <b>С минусом:</b> минус остаётся снаружи!<br>
+            <span class="m">−3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> = −<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">9 · 2</span></span> = <b>−<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">18</span></span></b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual-card">
+      <div class="section-subtitle">⭐ 10 самых частых корней в 8 классе (узнавай их с первого взгляда!)</div>
+      <div class="hit-grid">
+        <div class="hit-pill"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">8</span></span> = <b>2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></b></span></div>
+        <div class="hit-pill"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">12</span></span> = <b>2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></b></span></div>
+        <div class="hit-pill"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">18</span></span> = <b>3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></b></span></div>
+        <div class="hit-pill"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">20</span></span> = <b>2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span></b></span></div>
+        <div class="hit-pill"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">27</span></span> = <b>3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></b></span></div>
+        <div class="hit-pill"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">32</span></span> = <b>4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></b></span></div>
+        <div class="hit-pill"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">45</span></span> = <b>3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span></b></span></div>
+        <div class="hit-pill"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">48</span></span> = <b>4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></b></span></div>
+        <div class="hit-pill"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">50</span></span> = <b>5<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></b></span></div>
+        <div class="hit-pill"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">75</span></span> = <b>5<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></b></span></div>
+      </div>
+    </div>
+
+    <div class="traps-box">
+      <div class="traps-title">⚠️ Главные ловушки блока 4</div>
+      <div class="traps-list">
+        <div class="trap-item">
+          <span class="trap-head">Минус НЕ залезает под корень!</span>
+          <span class="m">−3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></span>: <span class="bad"><span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">(−3)<sup>2</sup>·2</span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">18</span></span></span></span><br>
+          Минус всегда ждёт снаружи: <span class="good"><span class="m">−<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">18</span></span></span></span>!
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Сравнение отрицательных</span>
+          Что больше: <span class="m">−<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">18</span></span></span> или <span class="m">−<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">20</span></span></span>?<br>
+          Больше то, что ближе к нулю: <span class="good"><span class="m">−<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">18</span></span> &gt; −<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">20</span></span></span></span>!
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Выноси до конца!</span>
+          Не оставляй <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">48</span></span> = 2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">12</span></span></span> — внутри 12 ещё прячется 4! Сразу бери 16: <span class="good"><span class="m">4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span></span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="practice-box">
+      <div class="practice-header">
+        <span class="practice-title">✏️ Мини-практика блока 4 (4 минуты)</span>
+        <span class="practice-hint">Ответы для самопроверки — на странице 7</span>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-task">
+          <span class="lvl-tag lvl-1">База</span><br>
+          Вынеси множитель из-под корня:<br>
+          а) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">75</span></span></span>;<br>
+          б) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i><sup>7</sup></span></span></span> (при <span class="m"><i>a</i> ≥ 0</span>).
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-2">Средний</span><br>
+          Сравни числа (внеся множители под корень):<br>
+          <span class="m">5<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span> &nbsp;и&nbsp; <span class="m">4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span></span>.
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-3">Сложный</span><br>
+          1) Внеси под корень: <span class="m">−4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span>.<br>
+          2) Сравни: <span class="m">−3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></span> и <span class="m">−2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span></span>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Экспресс-пособие по алгебре • 8 класс • Для Наташи</span>
+    <span>Страница 4 из 7</span>
+  </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 5 ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge rose">Блок 5 • п. 18</span>
+        <span class="page-title">Преобразования: ФСУ, сокращение дробей и знаменатель</span>
+      </div>
+      <span class="timer-pill">⏱ 38–50 мин (12 мин)</span>
+    </div>
+
+    <div class="main-idea rose">
+      <div class="main-idea-label">Главная идея</div>
+      <div class="main-idea-text">
+        С корнями работают <b>те же законы алгебры</b>, что и с обычными буквами! Здесь собраны все 4 приёма из п. 18 — именно их обычно ставят в заданиях на «4» и «5».
+      </div>
+    </div>
+
+    <div class="visual-card">
+      <div class="section-subtitle">🧩 Все 4 приёма преобразований с квадратными корнями</div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="info-card blue">
+          <div class="card-head"><span><span class="step-num">1</span> Сложение и вычитание корней</span></div>
+          <div style="font-size:10.9px; color:#334155;">Относись к одинаковым корням как к одинаковым буквам (<span class="m">3<i>x</i> − 2<i>x</i> + 12<i>x</i></span>). Если корни разные — <b>сначала вынеси множители</b>!</div>
+          <div class="ex-line highlight">
+            <span class="m">3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5<i>a</i></span></span> − <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">20<i>a</i></span></span> + 4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">45<i>a</i></span></span> =</span><br>
+            <span class="m">= 3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5<i>a</i></span></span> − 2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5<i>a</i></span></span> + 4·3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5<i>a</i></span></span> = <b>13<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5<i>a</i></span></span></b></span>
+          </div>
+        </div>
+
+        <div class="info-card purple">
+          <div class="card-head"><span><span class="step-num purple">2</span> Скобки и ФСУ (главные формулы!)</span></div>
+          <div style="font-size:10.9px; color:#334155;">• «Фонтанчик»: <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span>(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">8</span></span> − <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span>) = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">16</span></span> − <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">4</span></span> = 4 − 2 = <b>2</b></span></div>
+          <div class="ex-line highlight">
+            <b>Разность квадратов:</b><br>
+            <span class="m">(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> − <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>b</i></span></span>)(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> + <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>b</i></span></span>) = <b><i>a</i> − <i>b</i></b></span>
+          </div>
+          <div class="ex-line">
+            <b>Квадрат суммы/разности:</b><br>
+            <span class="m">(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> ± <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>b</i></span></span>)<sup>2</sup> = <b><i>a</i> ± 2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>ab</i></span></span> + <i>b</i></b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card teal">
+          <div class="card-head"><span><span class="step-num teal">3</span> Сокращение дробей (трюк <span class="m"><i>a</i> = (<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span>)<sup>2</sup></span>)</span></div>
+          <div style="font-size:10.9px; color:#334155;">Чтобы сократить дробь, разложи числитель или знаменатель на множители через корни:</div>
+          <div class="ex-line highlight">
+            <b style="display:inline-block; margin-bottom:3px;">Через разность квадратов:</b><br>
+            <span class="m"><span class="frac"><span class="num"><i>a</i> − 9</span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> + 3</span></span> = <span class="frac"><span class="num">(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> − 3)(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> + 3)</span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> + 3</span></span> = <b><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> − 3</b></span>
+          </div>
+          <div class="ex-line">
+            <b style="display:inline-block; margin-bottom:3px;">Вынесение общего корня:</b><br>
+            <span class="m"><span class="frac"><span class="num"><i>a</i> + <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span></span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span></span></span> = <span class="frac"><span class="num"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span>(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> + 1)</span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span></span></span> = <b><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> + 1</b></span>
+          </div>
+        </div>
+
+        <div class="info-card rose">
+          <div class="card-head"><span><span class="step-num rose">4</span> Убрать корень из знаменателя</span></div>
+          <div style="font-size:10.9px; color:#334155;"><b>Случай А (один корень внизу):</b> умножь верх и низ на этот же корень:</div>
+          <div class="ex-line">
+            <span class="m"><span class="frac"><span class="num">6</span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span></span> = <span class="frac"><span class="num">6<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span> · <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span></span> = <span class="frac"><span class="num">6<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span><span class="den">3</span></span> = <b>2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></b></span>
+          </div>
+          <div style="font-size:10.9px; color:#334155; margin-top:4px;"><b>Случай Б (сумма/разность внизу):</b> умножь на «пару» с <b>обратным знаком</b> (под разность квадратов):</div>
+          <div class="ex-line highlight">
+            <span class="m"><span class="frac"><span class="num">2</span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span> − <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span></span> = <span class="frac"><span class="num">2(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span> + <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span>)</span><span class="den">5 − 3</span></span> = <b><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span> + <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="traps-box">
+      <div class="traps-title">⚠️ Главные ловушки блока 5</div>
+      <div class="traps-list">
+        <div class="trap-item">
+          <span class="trap-head">Разные корни не складываются!</span>
+          <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> + <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span> <span class="bad">= <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span></span></span> (нельзя!).<br>
+          Складывать можно только <span class="good">одинаковые</span> корни!
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Забытое 2<i>ab</i> в квадрате</span>
+          <span class="m">(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span> + 2)<sup>2</sup></span>: <span class="bad">3 + 4 = 7</span><br>
+          Не забывай серединку: <span class="good"><span class="m">3 + 4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span> + 4 = 7 + 4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span></span>.
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Сокращаем только МНОЖИТЕЛИ</span>
+          В <span class="m"><span class="frac"><span class="num"><i>a</i> − 9</span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> + 3</span></span></span> нельзя зачеркнуть 9 и 3!<br>
+          Сначала <span class="good">разложи на скобки</span>, потом сокращай.
+        </div>
+      </div>
+    </div>
+
+    <div class="practice-box">
+      <div class="practice-header">
+        <span class="practice-title">✏️ Мини-практика блока 5 (4 минуты)</span>
+        <span class="practice-hint">Ответы для самопроверки — на странице 7</span>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-task">
+          <span class="lvl-tag lvl-1">База</span><br>
+          Упрости выражение:<br>
+          <span class="m">4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> + <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">32</span></span> − <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">50</span></span></span>
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-2">Средний</span><br>
+          Раскрой скобки:<br>
+          а) <span class="m">(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">7</span></span> − 3)(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">7</span></span> + 3)</span>;<br>
+          б) <span class="m">(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span> + 2)<sup>2</sup></span>.
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-3">Сложный</span><br>
+          1) Сократи: <span class="m"><span class="frac"><span class="num"><i>x</i> − 16</span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>x</i></span></span> − 4</span></span></span>.<br>
+          2) Убери корень снизу: <span class="m"><span class="frac"><span class="num">4</span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">6</span></span> − <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></span></span></span>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Экспресс-пособие по алгебре • 8 класс • Для Наташи</span>
+    <span>Страница 5 из 7</span>
+  </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 6 ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge emerald">Блок 6 • Финиш</span>
+        <span class="page-title">Итоговая мини-самостоятельная работа (9 заданий)</span>
+      </div>
+      <span class="timer-pill">⏱ 50–60 мин (10 мин)</span>
+    </div>
+
+    <div class="main-idea emerald">
+      <div class="main-idea-label">Инструкция для Наташи</div>
+      <div class="main-idea-text">
+        Закрой страницы 1–5, поставь таймер на <b>10 минут</b> и реши задания самостоятельно (черновик рядом!). В заданиях 1–5 — обязательная база на «3–4», в заданиях 6–9 — уровень на твёрдую «5». Потом проверь себя по странице 7.
+      </div>
+    </div>
+
+    <div class="section-subtitle" style="color:#1e40af; margin-top:4px;">📘 Часть 1. Обязательная база (задания 1–5)</div>
+
+    <div class="exam-task">
+      <span class="exam-num">1</span>
+      <div class="exam-body">
+        <b>Реши уравнения:</b> &nbsp;
+        а) <span class="m"><i>x</i><sup>2</sup> = 16</span>; &nbsp;&nbsp;
+        б) <span class="m"><i>x</i><sup>2</sup> = 7</span>; &nbsp;&nbsp;
+        в) <span class="m"><i>x</i><sup>2</sup> = −4</span>.
+      </div>
+      <div class="exam-ans-box">Ответ:</div>
+    </div>
+
+    <div class="exam-task">
+      <span class="exam-num">2</span>
+      <div class="exam-body">
+        <b>База:</b> &nbsp;
+        а) Между какими целыми числами лежит <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">52</span></span></span>? &nbsp;&nbsp;
+        б) Вычисли: <span class="m">(2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span>)<sup>2</sup> − 3</span>.
+      </div>
+      <div class="exam-ans-box">Ответ:</div>
+    </div>
+
+    <div class="exam-task">
+      <span class="exam-num">3</span>
+      <div class="exam-body">
+        <b>Вычисли по свойствам:</b> &nbsp;
+        а) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">0,36 · 49</span></span></span>; &nbsp;&nbsp;
+        б) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">18 · 32</span></span></span>; &nbsp;&nbsp;
+        в) <span class="m"><span class="frac"><span class="num"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">75</span></span></span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span></span></span>.
+      </div>
+      <div class="exam-ans-box">Ответ:</div>
+    </div>
+
+    <div class="exam-task">
+      <span class="exam-num">4</span>
+      <div class="exam-body">
+        <b>Корень из степени:</b> &nbsp;
+        а) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">(−9)<sup>2</sup></span></span></span>; &nbsp;&nbsp;
+        б) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>x</i><sup>10</sup></span></span></span> (при <span class="m"><i>x</i> &lt; 0</span>); &nbsp;&nbsp;
+        в) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i><sup>8</sup></span></span></span>.
+      </div>
+      <div class="exam-ans-box">Ответ:</div>
+    </div>
+
+    <div class="exam-task">
+      <span class="exam-num">5</span>
+      <div class="exam-body">
+        <b>Сравни числа:</b> &nbsp;
+        а) <span class="m">4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span> &nbsp;и&nbsp; <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">50</span></span></span>; &nbsp;&nbsp;&nbsp;
+        б) <span class="m">−2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">7</span></span></span> &nbsp;и&nbsp; <span class="m">−3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></span>.
+      </div>
+      <div class="exam-ans-box">Ответ:</div>
+    </div>
+
+    <div class="section-subtitle" style="color:#6d28d9; margin-top:8px;">🚀 Часть 2. Уровень на «4» и «5» (задания 6–9)</div>
+
+    <div class="exam-task adv">
+      <span class="exam-num">6</span>
+      <div class="exam-body">
+        <b>Упрости выражение:</b> &nbsp;&nbsp;
+        <span class="m">2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span> + <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">27</span></span> − <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">12</span></span></span>
+      </div>
+      <div class="exam-ans-box">Ответ:</div>
+    </div>
+
+    <div class="exam-task adv">
+      <span class="exam-num">7</span>
+      <div class="exam-body">
+        <b>Раскрой скобки и упрости:</b> &nbsp;&nbsp;
+        <span class="m">(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span> − 2)(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span> + 2) + (<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> − 1)<sup>2</sup></span>
+      </div>
+      <div class="exam-ans-box">Ответ:</div>
+    </div>
+
+    <div class="exam-task adv">
+      <span class="exam-num">8</span>
+      <div class="exam-body">
+        <b>Сократи дробь:</b> &nbsp;&nbsp;
+        <span class="m"><span class="frac"><span class="num"><i>a</i> − 25</span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> + 5</span></span></span>
+      </div>
+      <div class="exam-ans-box">Ответ:</div>
+    </div>
+
+    <div class="exam-task adv">
+      <span class="exam-num">9</span>
+      <div class="exam-body">
+        <b>Освободись от иррациональности в знаменателе:</b> &nbsp;
+        а) <span class="m"><span class="frac"><span class="num">10</span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span></span></span></span>; &nbsp;&nbsp;&nbsp;
+        б) <span class="m"><span class="frac"><span class="num">3</span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">7</span></span> − 2</span></span></span>.
+      </div>
+      <div class="exam-ans-box">Ответ:</div>
+    </div>
+
+    <div class="checklist-box" style="margin-top:8px;">
+      <div class="section-subtitle" style="color:#b45309; margin-bottom:4px;">✅ Чек-лист на 1 минуту перед сдачей настоящей самостоятельной в школе</div>
+      <div class="grid-2" style="font-size:10.7px; gap:4px 12px;">
+        <div>☐ В уравнении <span class="m"><i>x</i><sup>2</sup> = <i>a</i></span> (при <span class="m"><i>a</i> &gt; 0</span>) записала <b>оба корня</b> (<span class="m">+</span> и <span class="m">−</span>)?</div>
+        <div>☐ В корне из степени проверила <b>модуль и знак буквы</b>?</div>
+        <div>☐ Нигде не «разорвала» корень из суммы/разности (<span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i>+<i>b</i></span></span></span>)?</div>
+        <div>☐ Минус при внесении под корень оставила <b>снаружи</b>?</div>
+        <div>☐ Все множители из-под корня вынесла <b>до конца</b>?</div>
+        <div>☐ В знаменателе итогового ответа не осталось корней?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Экспресс-пособие по алгебре • 8 класс • Для Наташи</span>
+    <span>Страница 6 из 7</span>
+  </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 7 ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge slate">Ответы + Шпаргалка</span>
+        <span class="page-title">Ключи для самопроверки и все формулы на одном листе</span>
+      </div>
+      <span class="timer-pill">🎯 Для проверки</span>
+    </div>
+
+    <div class="visual-card" style="padding:7px 9px;">
+      <div class="section-subtitle" style="margin-bottom:4px;">🔑 Ответы к мини-практикам (страницы 1–5)</div>
+      <div class="grid-2" style="gap:6px;">
+        <div class="ans-block">
+          <h4>Блок 1 (стр. 1)</h4>
+          • <b>База:</b> а) <span class="m">11</span> и <span class="m">−11</span>; б) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">11</span></span></span> и <span class="m">−<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">11</span></span></span>; в) корней нет.<br>
+          • <b>Средний:</b> 1) <span class="m">9·2 − 5 = <b>13</b></span>; 2) между <b>6 и 7</b> (<span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">36</span></span> &lt; <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">40</span></span> &lt; <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">49</span></span></span>).<br>
+          • <b>Сложный:</b> 1) <span class="m">12 − 3<i>x</i> ≥ 0 ⇒ <b><i>x</i> ≤ 4</b></span>; 2) <b>нет</b> (<span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">25</span></span> = 5 ≠ −5</span>).
+        </div>
+        <div class="ans-block">
+          <h4>Блок 2 (стр. 2)</h4>
+          • <b>База:</b> а) <span class="m">0,7 · 13 = <b>9,1</b></span>; б) <span class="m"><span class="rt rt-tall"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><span class="frac"><span class="num">9</span><span class="den">4</span></span></span></span> = <b>1,5</b></span>.<br>
+          • <b>Средний:</b> а) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">9·3·4·3</span></span> = 3·2·3 = <b>18</b></span>; б) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">49</span></span> = <b>7</b></span>.<br>
+          • <b>Сложный:</b> <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">(13−12)(13+12)</span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">25</span></span> = <b>5</b></span>.
+        </div>
+        <div class="ans-block">
+          <h4>Блок 3 (стр. 3)</h4>
+          • <b>База:</b> <span class="m">|−8| + 3<sup>2</sup> = 8 + 9 = <b>17</b></span>.<br>
+          • <b>Средний:</b> а) <span class="m">|<i>x</i><sup>6</sup>| = <b><i>x</i><sup>6</sup></b></span>; б) <span class="m">|<i>y</i><sup>3</sup>| = <b>−<i>y</i><sup>3</sup></b></span>.<br>
+          • <b>Сложный:</b> а) <span class="m">5|<i>a</i><sup>5</sup>| = <b>−5<i>a</i><sup>5</sup></b></span>; б) <span class="m">|<i>b</i> − 4| = <b>4 − <i>b</i></b></span>.
+        </div>
+        <div class="ans-block">
+          <h4>Блок 4 (стр. 4)</h4>
+          • <b>База:</b> а) <span class="m"><b>5<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></b></span>; б) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i><sup>6</sup>·<i>a</i></span></span> = <b><i>a</i><sup>3</sup><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span></b></span>.<br>
+          • <b>Средний:</b> <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">75</span></span> &lt; <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">80</span></span> ⇒ <b>5<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span> &lt; 4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span></b></span>.<br>
+          • <b>Сложный:</b> 1) <span class="m"><b>−<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">48</span></span></b></span>; 2) <span class="m">−<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">18</span></span> &gt; −<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">20</span></span> ⇒ <b>−3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> &gt; −2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span></b></span>.
+        </div>
+      </div>
+      <div class="ans-block" style="margin-top:6px;">
+        <h4>Блок 5 (стр. 5)</h4>
+        • <b>База:</b> <span class="m">4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> + 4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> − 5<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> = <b>3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></b></span> &nbsp;&nbsp;|&nbsp;&nbsp;
+        • <b>Средний:</b> а) <span class="m">7 − 9 = <b>−2</b></span>; б) <span class="m">3 + 4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span> + 4 = <b>7 + 4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></b></span> &nbsp;&nbsp;|&nbsp;&nbsp;
+        • <b>Сложный:</b> 1) <span class="m"><b><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>x</i></span></span> + 4</b></span>; 2) <span class="m"><span class="frac"><span class="num">4(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">6</span></span>+<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span>)</span><span class="den">6−2</span></span> = <b><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">6</span></span> + <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></b></span>.
+      </div>
+    </div>
+
+    <div class="visual-card" style="padding:7px 9px;">
+      <div class="section-subtitle" style="margin-bottom:4px;">🏆 Подробный разбор итоговой мини-самостоятельной (страница 6)</div>
+      <table class="clean-table" style="font-size:10.5px;">
+        <tr>
+          <th style="width:6%;">№</th>
+          <th style="width:62%;">Решение и ответ</th>
+          <th style="width:32%;">Если ошибка → повторить</th>
+        </tr>
+        <tr>
+          <td><b>1</b></td>
+          <td>а) <span class="m"><b>4</b></span> и <span class="m"><b>−4</b></span>; &nbsp;б) <span class="m"><b><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">7</span></span></b></span> и <span class="m"><b>−<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">7</span></span></b></span>; &nbsp;в) <b>корней нет</b>.</td>
+          <td>Блок 1, стр. 1 (уравнение <span class="m"><i>x</i><sup>2</sup> = <i>a</i></span>)</td>
+        </tr>
+        <tr>
+          <td><b>2</b></td>
+          <td>а) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">49</span></span> &lt; <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">52</span></span> &lt; <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">64</span></span></span> ⇒ между <b>7 и 8</b>; &nbsp;б) <span class="m">4·5 − 3 = <b>17</b></span>.</td>
+          <td>Блок 1, стр. 1 (базовые умения)</td>
+        </tr>
+        <tr>
+          <td><b>3</b></td>
+          <td>а) <span class="m">0,6·7 = <b>4,2</b></span>; &nbsp;б) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">9·2·16·2</span></span> = 3·4·2 = <b>24</b></span>; &nbsp;в) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">25</span></span> = <b>5</b></span>.</td>
+          <td>Блок 2, стр. 2 (умножение и деление)</td>
+        </tr>
+        <tr>
+          <td><b>4</b></td>
+          <td>а) <span class="m">|−9| = <b>9</b></span>; &nbsp;б) <span class="m">|<i>x</i><sup>5</sup>| = <b>−<i>x</i><sup>5</sup></b></span> (т.к. <span class="m"><i>x</i> &lt; 0</span>); &nbsp;в) <span class="m">|<i>a</i><sup>4</sup>| = <b><i>a</i><sup>4</sup></b></span>.</td>
+          <td>Блок 3, стр. 3 (модуль и степени)</td>
+        </tr>
+        <tr>
+          <td><b>5</b></td>
+          <td>а) <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">48</span></span> &lt; <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">50</span></span> ⇒ <b>4<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span> &lt; <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">50</span></span></b></span>; &nbsp;б) <span class="m">−<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">28</span></span> &lt; −<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">27</span></span> ⇒ <b>−2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">7</span></span> &lt; −3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></b></span>.</td>
+          <td>Блок 4, стр. 4 (внесение и сравнение)</td>
+        </tr>
+        <tr>
+          <td><b>6</b></td>
+          <td><span class="m">2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span> + 3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span> − 2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span> = <b>3<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">3</span></span></b></span>.</td>
+          <td>Блок 5, стр. 5 (подобные корни)</td>
+        </tr>
+        <tr>
+          <td><b>7</b></td>
+          <td><span class="m">(5 − 4) + (2 − 2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> + 1) = 1 + 3 − 2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span> = <b>4 − 2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">2</span></span></b></span>.</td>
+          <td>Блок 5, стр. 5 (скобки и ФСУ)</td>
+        </tr>
+        <tr>
+          <td><b>8</b></td>
+          <td><span class="m"><span class="frac"><span class="num">(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> − 5)(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> + 5)</span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> + 5</span></span> = <b><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> − 5</b></span>.</td>
+          <td>Блок 5, стр. 5 (сокращение дробей)</td>
+        </tr>
+        <tr>
+          <td><b>9</b></td>
+          <td>а) <span class="m"><span class="frac"><span class="num">10<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span></span><span class="den">5</span></span> = <b>2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">5</span></span></b></span>; &nbsp;б) <span class="m"><span class="frac"><span class="num">3(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">7</span></span> + 2)</span><span class="den">7 − 4</span></span> = <b><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body">7</span></span> + 2</b></span>.</td>
+          <td>Блок 5, стр. 5 (иррациональность)</td>
+        </tr>
+      </table>
+      <div style="font-size:10.3px; color:#334155; margin-top:4px; display:flex; justify-content:space-between;">
+        <span><b>Оценка себя:</b> &nbsp;🟢 <b>8–9 верно</b> — «5» (готова отлично!) &nbsp;|&nbsp; 🟡 <b>6–7 верно</b> — «4» (доучи 1–2 ошибки) &nbsp;|&nbsp; 🔴 <b>≤ 5</b> — повтори нужные блоки</span>
+      </div>
+    </div>
+
+    <div class="mega-cheat">
+      <div class="section-subtitle" style="color:#312e81; margin-bottom:5px;">💎 Мега-шпаргалка: все формулы темы «Квадратные корни» в одном окне</div>
+      <div class="grid-3" style="font-size:10.8px; gap:6px;">
+        <div style="background:#fff; border:1px solid #c7d2fe; border-radius:7px; padding:5px 7px;">
+          <b>База и свойства:</b><br>
+          • <span class="m">(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span>)<sup>2</sup> = <i>a</i></span> (<span class="m"><i>a</i> ≥ 0</span>)<br>
+          • <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>ab</i></span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> · <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>b</i></span></span></span><br>
+          • <span class="m"><span class="rt rt-tall"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><span class="frac"><span class="num"><i>a</i></span><span class="den"><i>b</i></span></span></span></span> = <span class="frac"><span class="num"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span></span><span class="den"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>b</i></span></span></span></span></span>
+        </div>
+        <div style="background:#fff; border:1px solid #c7d2fe; border-radius:7px; padding:5px 7px;">
+          <b>Модуль и внесение:</b><br>
+          • <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>x</i><sup>2</sup></span></span> = |<i>x</i>|</span><br>
+          • <span class="m"><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i><sup>2<i>n</i></sup></span></span> = |<i>a</i><sup><i>n</i></sup>|</span><br>
+          • <span class="m"><i>k</i><span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> = <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>k</i><sup>2</sup><i>a</i></span></span></span> (<span class="m"><i>k</i> ≥ 0</span>)
+        </div>
+        <div style="background:#fff; border:1px solid #c7d2fe; border-radius:7px; padding:5px 7px;">
+          <b>ФСУ и знаменатель:</b><br>
+          • <span class="m">(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span>−<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>b</i></span></span>)(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span>+<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>b</i></span></span>) = <i>a</i> − <i>b</i></span><br>
+          • <span class="m">(<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span> ± <span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>b</i></span></span>)<sup>2</sup> = <i>a</i> ± 2<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>ab</i></span></span> + <i>b</i></span><br>
+          • <span class="m"><i>x</i><sup>2</sup> = <i>a</i></span> (<span class="m"><i>a</i> &gt; 0</span>) ⇒ <span class="m"><i>x</i> = ±<span class="rt"><span class="rt-sym"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><polyline points="0.5,12 2.8,10.5 5.4,19 9.9,0.6" fill="none" stroke="currentColor" stroke-width="1.35" vector-effect="non-scaling-stroke" stroke-linejoin="miter" stroke-linecap="square"/></svg></span><span class="rt-body"><i>a</i></span></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Экспресс-пособие по алгебре • 8 класс • Для Наташи • Удачи на самостоятельной! 🌟</span>
+    <span>Страница 7 из 7</span>
+  </div>
+</div>
+
+</body>
+</html>

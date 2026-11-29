@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Экспресс-пособие по химии (8 класс) — Для Наташи</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    line-height: 1.32;
+    font-size: 12px;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 9mm 11mm 8mm 11mm;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Header Bar */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 6px;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .topic-badge {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #fff;
+    font-weight: 800;
+    font-size: 10.5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .topic-badge.teal { background: linear-gradient(135deg, #0d9488, #14b8a6); }
+  .topic-badge.amber { background: linear-gradient(135deg, #d97706, #f59e0b); }
+  .topic-badge.purple { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+  .topic-badge.rose { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+  .topic-badge.emerald { background: linear-gradient(135deg, #059669, #10b981); }
+  .topic-badge.slate { background: linear-gradient(135deg, #334155, #475569); }
+
+  .page-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+  }
+  .timer-pill {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 16px;
+    white-space: nowrap;
+  }
+
+  /* Timeline strip on Page 1 */
+  .roadmap-strip {
+    background: linear-gradient(90deg, #eef2ff 0%, #f0fdf4 50%, #fef3c7 100%);
+    border: 1.5px solid #c7d2fe;
+    border-radius: 10px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+  }
+  .roadmap-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .roadmap-title {
+    font-weight: 800;
+    font-size: 11.5px;
+    color: #312e81;
+  }
+  .roadmap-steps {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .rm-step {
+    background: rgba(255,255,255,0.92);
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 4px;
+    text-align: center;
+    font-size: 9.5px;
+    line-height: 1.2;
+  }
+  .rm-step b {
+    display: block;
+    color: #1e1b4b;
+    font-size: 9.8px;
+  }
+  .rm-step span {
+    color: #475569;
+  }
+
+  /* Core Idea Box */
+  .main-idea {
+    background: #eff6ff;
+    border-left: 5px solid #3b82f6;
+    border-radius: 6px 10px 10px 6px;
+    padding: 7px 11px;
+    margin-bottom: 7px;
+  }
+  .main-idea.teal { background: #f0fdfa; border-left-color: #0d9488; }
+  .main-idea.amber { background: #fffbeb; border-left-color: #d97706; }
+  .main-idea.purple { background: #f5f3ff; border-left-color: #7c3aed; }
+  .main-idea.rose { background: #fff1f2; border-left-color: #e11d48; }
+
+  .main-idea-label {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #1d4ed8;
+    margin-bottom: 2px;
+  }
+  .main-idea.teal .main-idea-label { color: #0f766e; }
+  .main-idea.amber .main-idea-label { color: #b45309; }
+  .main-idea.purple .main-idea-label { color: #6d28d9; }
+  .main-idea.rose .main-idea-label { color: #be123c; }
+
+  .main-idea-text {
+    font-size: 12.2px;
+    color: #0f172a;
+    font-weight: 500;
+  }
+
+  /* Visual Card / Infographic Container */
+  .visual-card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+  }
+  .section-subtitle {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #334155;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Grid helpers */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  /* Trap / Warning Box */
+  .traps-box {
+    background: #fff1f2;
+    border: 1.5px solid #fecdd3;
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin-bottom: 7px;
+  }
+  .traps-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: #be123c;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .traps-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 7px;
+  }
+  .trap-item {
+    background: #ffffff;
+    border: 1px solid #fda4af;
+    border-radius: 7px;
+    padding: 6px 8px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .trap-item .trap-head {
+    color: #9f1239;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* Mini Practice Box */
+  .practice-box {
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 7px 10px;
+  }
+  .practice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .practice-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: #15803d;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .practice-hint {
+    font-size: 10.2px;
+    color: #166534;
+    font-style: italic;
+  }
+  .practice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 7px;
+  }
+  .practice-task {
+    background: #ffffff;
+    border: 1px solid #86efac;
+    border-radius: 7px;
+    padding: 6px 8px;
+    font-size: 11px;
+    line-height: 1.32;
+  }
+  .lvl-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+  }
+  .lvl-1 { background: #dcfce7; color: #166534; }
+  .lvl-2 { background: #fef9c3; color: #854d0e; }
+  .lvl-3 { background: #fee2e2; color: #991b1b; }
+
+  /* Footer */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.8px;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+    margin-top: 3px;
+  }
+
+  /* Custom visuals for Page 1 */
+  .phenom-card {
+    border-radius: 9px;
+    padding: 7px 9px;
+    background: #fff;
+  }
+  .phenom-phys {
+    border: 2px solid #38bdf8;
+    background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+  }
+  .phenom-chem {
+    border: 2px solid #fb923c;
+    background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+  }
+  .phenom-head {
+    font-weight: 800;
+    font-size: 12px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sign-card {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 5px 5px;
+    text-align: center;
+  }
+  .sign-card b {
+    display: block;
+    font-size: 10.5px;
+    color: #0f172a;
+    margin-top: 2px;
+  }
+  .sign-card span {
+    font-size: 9.6px;
+    color: #475569;
+    display: block;
+    margin-top: 1px;
+  }
+
+  /* Custom visuals for Page 2 */
+  .chem-pill-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .chem-pill {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 2.5px 6px;
+    font-size: 10.5px;
+  }
+  .chem-pill b {
+    color: #0d9488;
+    font-size: 11.5px;
+  }
+
+  /* Custom visuals for Page 3 & 4 */
+  .step-card {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 8px;
+  }
+  .step-num {
+    display: inline-block;
+    background: #4f46e5;
+    color: #fff;
+    font-weight: 800;
+    font-size: 9.5px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-bottom: 3px;
+  }
+  .fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .fraction .top {
+    border-bottom: 1.5px solid currentColor;
+    padding: 0 3px 1px 3px;
+  }
+  .fraction .bottom {
+    padding: 1px 3px 0 3px;
+  }
+
+  /* Reaction Cards on Page 5 */
+  .rxn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .rxn-card {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 7px 9px;
+  }
+  .rxn-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .rxn-name {
+    font-size: 12.2px;
+    font-weight: 800;
+  }
+  .rxn-clue {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+  }
+  .rxn-eq {
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.2px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  /* Page 6 Test Styling */
+  .test-task-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 7px 11px;
+    margin-bottom: 6px;
+  }
+  .test-task-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+  }
+  .test-task-num {
+    font-weight: 800;
+    font-size: 12.5px;
+    color: #1e1b4b;
+  }
+  .test-score {
+    background: #e0e7ff;
+    color: #3730a3;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+  }
+  .write-lines {
+    border-bottom: 1px dashed #94a3b8;
+    height: 17px;
+    margin-top: 3px;
+  }
+  .ar-bar {
+    background: #fef3c7;
+    border: 1.5px solid #f59e0b;
+    border-radius: 8px;
+    padding: 5px 10px;
+    margin-bottom: 7px;
+    font-size: 11.5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Page 7 Answer Styling */
+  .ans-block {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #10b981;
+    border-radius: 6px;
+    padding: 5px 9px;
+    margin-bottom: 5px;
+    font-size: 10.9px;
+    line-height: 1.28;
+  }
+  .mini-ans-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+  .mini-ans-col {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 5px 6px;
+    font-size: 9.8px;
+    line-height: 1.25;
+  }
+  .mini-ans-col .col-head {
+    color: #0f172a;
+    font-weight: 800;
+    display: block;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 2px;
+    margin-bottom: 3px;
+    font-size: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== СТРАНИЦА 1: ФИЗИЧЕСКИЕ И ХИМИЧЕСКИЕ ЯВЛЕНИЯ ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge">Тема 1 из 5</span>
+        <h1 class="page-title">Физические и химические явления</h1>
+      </div>
+      <span class="timer-pill">⏱ Время на страницу: 8 минут</span>
+    </div>
+
+    <!-- Маршрут на 80 минут -->
+    <div class="roadmap-strip">
+      <div class="roadmap-top">
+        <span class="roadmap-title">🚀 Наташа, привет! Вот твой план быстрой подготовки к контрольной (всего 80 минут):</span>
+        <span style="font-size:10px; color:#4338ca; font-weight:700; white-space:nowrap;">Теория в картинках + практика</span>
+      </div>
+      <div class="roadmap-steps">
+        <div class="rm-step" style="border-color:#6366f1; background:#eef2ff;"><b>1. Явления</b><span>8 мин (Стр. 1)</span></div>
+        <div class="rm-step"><b>2. Формулы</b><span>12 мин (Стр. 2)</span></div>
+        <div class="rm-step"><b>3. Масса Mr</b><span>12 мин (Стр. 3)</span></div>
+        <div class="rm-step"><b>4. Доля w (%)</b><span>15 мин (Стр. 4)</span></div>
+        <div class="rm-step" style="background:#fef9c3;"><b>☕ Перерыв</b><span>5 мин (Отдых)</span></div>
+        <div class="rm-step"><b>5. Реакции</b><span>10 мин (Стр. 5)</span></div>
+        <div class="rm-step" style="background:#dcfce7;"><b>6. Финал-тест</b><span>18 мин (Стр. 6-7)</span></div>
+      </div>
+    </div>
+
+    <!-- Главная мысль -->
+    <div class="main-idea">
+      <div class="main-idea-label">💡 Главная мысль (понять, а не зубрить)</div>
+      <div class="main-idea-text">
+        Задай себе один вопрос: <b>«Появилось ли НОВОЕ вещество?»</b> Если поменялась только форма, размер или состояние (лёд ⟶ вода ⟶ пар), а состав тот же — это <b>физическое</b> явление. Если старое вещество разрушилось и родилось <b>новое</b> (с другими свойствами, и легко назад не вернуть) — это <b>химическое</b> явление (реакция).
+      </div>
+    </div>
+
+    <!-- Карточки БЫЛО -> СТАЛО -->
+    <div class="visual-card">
+      <div class="section-subtitle">🎨 Сравнение «Было ⟶ Стало» на одних и тех же предметах</div>
+      <div class="grid-2">
+        <!-- Физическое -->
+        <div class="phenom-card phenom-phys">
+          <div class="phenom-head" style="color:#0369a1;">
+            <span>🧊 ФИЗИЧЕСКОЕ ЯВЛЕНИЕ</span>
+            <span style="font-size:9.5px; background:#e0f2fe; padding:2px 6px; border-radius:10px; white-space:nowrap;">Вещество ТО ЖЕ САМОЕ</span>
+          </div>
+          <svg viewBox="0 0 340 106" width="100%" height="100" style="display:block; margin: 2px 0;">
+            <!-- Ряд 1: Бумага -->
+            <rect x="6" y="4" width="54" height="34" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+            <line x1="14" y1="14" x2="50" y2="14" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="14" y1="24" x2="50" y2="24" stroke="#94a3b8" stroke-width="2"/>
+            <text x="33" y="48" font-size="8" text-anchor="middle" fill="#334155" font-weight="bold">Лист бумаги</text>
+            
+            <text x="88" y="25" font-size="9.5" text-anchor="middle" fill="#0284c7" font-weight="bold">✂️ порвали →</text>
+            
+            <polygon points="124,10 140,6 146,22 128,28" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+            <polygon points="152,12 170,8 164,28 148,25" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+            <text x="148" y="48" font-size="8" text-anchor="middle" fill="#0369a1" font-weight="bold">Кусочки ТОЙ ЖЕ бумаги</text>
+
+            <rect x="198" y="5" width="138" height="38" rx="6" fill="#e0f2fe"/>
+            <text x="267" y="20" font-size="9" text-anchor="middle" fill="#0c4a6e" font-weight="bold">Что изменилось? Форма.</text>
+            <text x="267" y="33" font-size="8.2" text-anchor="middle" fill="#0369a1">Целлюлоза осталась целлюлозой</text>
+
+            <!-- Ряд 2: Лёд -> Вода -> Пар -->
+            <rect x="10" y="58" width="38" height="32" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+            <text x="29" y="78" font-size="9.5" text-anchor="middle" fill="#0369a1" font-weight="bold">Лёд</text>
+            <text x="29" y="102" font-size="8" text-anchor="middle" fill="#0284c7" font-weight="bold">H₂O</text>
+
+            <text x="61" y="78" font-size="11" text-anchor="middle" fill="#0284c7" font-weight="bold">→</text>
+
+            <ellipse cx="94" cy="76" rx="21" ry="11" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+            <text x="94" y="79" font-size="9" text-anchor="middle" fill="#fff" font-weight="bold">Вода</text>
+            <text x="94" y="102" font-size="8" text-anchor="middle" fill="#0284c7" font-weight="bold">H₂O</text>
+
+            <text x="128" y="78" font-size="11" text-anchor="middle" fill="#0284c7" font-weight="bold">→</text>
+
+            <path d="M148,82 Q142,70 154,66 Q160,56 172,64 Q184,64 180,76 Q184,86 170,86 L152,86 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" stroke-dasharray="3,2"/>
+            <text x="164" y="79" font-size="9" text-anchor="middle" fill="#0369a1" font-weight="bold">Пар</text>
+            <text x="164" y="102" font-size="8" text-anchor="middle" fill="#0284c7" font-weight="bold">H₂O</text>
+
+            <rect x="198" y="56" width="138" height="38" rx="6" fill="#e0f2fe"/>
+            <text x="267" y="71" font-size="9" text-anchor="middle" fill="#0c4a6e" font-weight="bold">Все 3 состояния — H₂O!</text>
+            <text x="267" y="84" font-size="8.2" text-anchor="middle" fill="#0369a1">Кипение и таяние — ФИЗИКА</text>
+          </svg>
+          <div style="font-size:10.5px; color:#334155; margin-top:2px;">
+            <b>Примеры из жизни:</b> слепить фигурку из пластилина, согнуть гвоздь, растворить сахар в чае, натереть сыр, иней/туман/роса, плавление воска свечи.
+          </div>
+        </div>
+
+        <!-- Химическое -->
+        <div class="phenom-card phenom-chem">
+          <div class="phenom-head" style="color:#c2410c;">
+            <span>🔥 ХИМИЧЕСКОЕ ЯВЛЕНИЕ</span>
+            <span style="font-size:9.5px; background:#ffedd5; padding:2px 6px; border-radius:10px; white-space:nowrap;">Родилось НОВОЕ вещество</span>
+          </div>
+          <svg viewBox="0 0 340 106" width="100%" height="100" style="display:block; margin: 2px 0;">
+            <!-- Ряд 1: Горение бумаги -->
+            <rect x="6" y="4" width="54" height="34" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+            <line x1="14" y1="14" x2="50" y2="14" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="14" y1="24" x2="50" y2="24" stroke="#94a3b8" stroke-width="2"/>
+            <text x="33" y="48" font-size="8" text-anchor="middle" fill="#334155" font-weight="bold">Лист бумаги</text>
+
+            <text x="86" y="25" font-size="9.5" text-anchor="middle" fill="#ea580c" font-weight="bold">🔥 сожгли →</text>
+
+            <!-- Кучка пепла и дым -->
+            <path d="M122,34 Q146,14 170,34 Z" fill="#334155"/>
+            <path d="M140,16 Q134,8 142,4 M152,14 Q158,6 150,2" stroke="#64748b" stroke-width="2" fill="none"/>
+            <text x="146" y="48" font-size="8" text-anchor="middle" fill="#9a3412" font-weight="bold">Чёрный пепел + дым</text>
+
+            <rect x="196" y="5" width="140" height="38" rx="6" fill="#ffedd5"/>
+            <text x="266" y="20" font-size="9" text-anchor="middle" fill="#7c2d12" font-weight="bold">Бумаги больше НЕТ!</text>
+            <text x="266" y="33" font-size="8.2" text-anchor="middle" fill="#c2410c">Появились уголь и газ CO₂</text>
+
+            <!-- Ряд 2: Гвоздь -> Ржавчина -->
+            <rect x="8" y="70" width="46" height="8" rx="2" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+            <rect x="6" y="65" width="6" height="18" rx="1" fill="#64748b"/>
+            <text x="31" y="96" font-size="8" text-anchor="middle" fill="#334155" font-weight="bold">Железо (Fe)</text>
+
+            <text x="84" y="77" font-size="9" text-anchor="middle" fill="#ea580c" font-weight="bold">+ O₂ и H₂O →</text>
+
+            <rect x="122" y="70" width="46" height="8" rx="2" fill="#b45309" stroke="#78350f" stroke-width="1.5" stroke-dasharray="4,1"/>
+            <circle cx="138" cy="73" r="3" fill="#ea580c"/>
+            <circle cx="154" cy="75" r="3.5" fill="#d97706"/>
+            <text x="146" y="96" font-size="8" text-anchor="middle" fill="#9a3412" font-weight="bold">Рыжая ржавчина</text>
+
+            <rect x="196" y="56" width="140" height="38" rx="6" fill="#ffedd5"/>
+            <text x="266" y="71" font-size="9" text-anchor="middle" fill="#7c2d12" font-weight="bold">Другие свойства!</text>
+            <text x="266" y="84" font-size="8.2" text-anchor="middle" fill="#c2410c">Хрупкая и больше не магнитится</text>
+          </svg>
+          <div style="font-size:10.5px; color:#334155; margin-top:2px;">
+            <b>Примеры из жизни:</b> пожарили яичницу, скисло молоко, сгорел бенгальский огонь, почернело серебро, пожелтели осенние листья, сода + уксус.
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 признаков химической реакции -->
+      <div style="margin-top:7px;">
+        <div class="section-subtitle" style="margin-bottom:4px;">🕵️‍♀️ 5 главных «улик» (признаков) того, что произошла химическая реакция:</div>
+        <div class="grid-5">
+          <div class="sign-card" style="border-color:#38bdf8; background:#f0f9ff;">
+            <div style="font-size:17px;">🫧</div>
+            <b>1. Выделение газа</b>
+            <span>Пузырьки (уксус + сода)</span>
+          </div>
+          <div class="sign-card" style="border-color:#a855f7; background:#faf5ff;">
+            <div style="font-size:17px;">⬇️</div>
+            <b>2. Выпадение осадка</b>
+            <span>Раствор помутнел, хлопья</span>
+          </div>
+          <div class="sign-card" style="border-color:#ec4899; background:#fdf2f8;">
+            <div style="font-size:17px;">🎨</div>
+            <b>3. Изменение цвета</b>
+            <span>Чай посветлел от лимона</span>
+          </div>
+          <div class="sign-card" style="border-color:#f97316; background:#fff7ed;">
+            <div style="font-size:17px;">🔥</div>
+            <b>4. Тепло и свет</b>
+            <span>Горение костра, салют</span>
+          </div>
+          <div class="sign-card" style="border-color:#10b981; background:#ecfdf5;">
+            <div style="font-size:17px;">👃</div>
+            <b>5. Появление запаха</b>
+            <span>Прокисло молоко, озон</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ловушки на контрольной -->
+    <div class="traps-box">
+      <div class="traps-title">⚠️ На чём ловят 8-классников на контрольной (3 главные ловушки):</div>
+      <div class="traps-list">
+        <div class="trap-item">
+          <span class="trap-head">Ловушка 1: «Кипит вода — газ!»</span>
+          При кипении воды пузырьки — это просто <i>водяной пар</i> (та же H<sub>2</sub>O), а не новый газ! Поэтому кипение и испарение — <b>физическое</b> явление.
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Ловушка 2: «Свеча тает или горит?»</span>
+          Смотри на глагол! <i>Плавление</i> парафина свечи — <b>физическое</b> явление, а вот <i>горение</i> свечи (с огоньком, копотью и теплом) — <b>химическое</b>.
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Ловушка 3: «Сахар исчез в чае!»</span>
+          Растворение сахара или соли в воде — <b>физическое</b> явление. Вода стала сладкой, то есть сахар никуда не исчез (выпари воду — он вернётся).
+        </div>
+      </div>
+    </div>
+
+    <!-- Мини-практика -->
+    <div class="practice-box">
+      <div class="practice-header">
+        <span class="practice-title">✍️ Быстрая тренировка (проверь себя за 2 минуты)</span>
+        <span class="practice-hint">Ответы для самопроверки — на стр. 7</span>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-task">
+          <span class="lvl-tag lvl-1">Уровень 1 • База</span>
+          <div>Поставь букву <b>Ф</b> (физическое) или <b>Х</b> (химическое):<br>
+          а) скисание молока — ___<br>
+          б) ковка серебра — ___<br>
+          в) горение бензина — ___<br>
+          г) испарение спирта — ___</div>
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-2">Уровень 2 • Признаки</span>
+          <div>Какой главный признак химической реакции мы видим, когда:<br>
+          а) в крепкий чай положили дольку лимона?<br>
+          б) на ложку питьевой соды капнули уксусом?</div>
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-3">Уровень 3 • С подвохом</span>
+          <div>Мама печёт пирог: сначала она <b>измельчила</b> сахар в пудру в кофемолке, а в духовке корочка пирога <b>подрумянилась</b>. Какое из двух явлений физическое, а какое — химическое?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Визуальное экспресс-пособие по химии • 8 класс • Специально для Наташи</span>
+    <span><b>Страница 1 из 7</b></span>
+  </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 2: ЗНАКИ И ХИМИЧЕСКИЕ ФОРМУЛЫ ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge teal">Тема 2 из 5</span>
+        <h1 class="page-title">Знаки элементов, индексы, коэффициенты и скобки</h1>
+      </div>
+      <span class="timer-pill">⏱ Время на страницу: 12 минут</span>
+    </div>
+
+    <!-- Главная мысль -->
+    <div class="main-idea teal">
+      <div class="main-idea-label">💡 Главная мысль (аналогия с наборами LEGO)</div>
+      <div class="main-idea-text">
+        Представь, что молекула — это <b>закрытая коробка с деталями LEGO</b>. Маленькие цифры справа внизу (<b>индексы</b>) показывают, сколько деталей каждого вида лежит <i>внутри одной коробки</i>. А большая цифра спереди (<b>коэффициент</b>) показывает, сколько <i>всего таких коробок</i> стоит на столе (и она умножает вообще всё!).
+      </div>
+    </div>
+
+    <!-- Большая схема: Анатомия формулы -->
+    <div class="visual-card">
+      <div class="section-subtitle">🔬 Анатомия химической записи: кто за что отвечает</div>
+      <svg viewBox="0 0 680 182" width="100%" height="174" style="display:block; background:#ffffff; border-radius:8px; border:1px solid #cbd5e1;">
+        <!-- Левая часть: 3 H2SO4 -->
+        <rect x="10" y="10" width="324" height="162" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+        <text x="172" y="26" font-size="10.2" font-weight="bold" fill="#334155" text-anchor="middle">Пример 1: Запись 3H₂SO₄ (три молекулы серной кислоты)</text>
+
+        <!-- Крупная формула -->
+        <text x="38" y="96" font-size="44" font-weight="900" fill="#e11d48">3</text>
+        <text x="70" y="94" font-size="38" font-weight="800" fill="#0f172a">H</text>
+        <text x="98" y="106" font-size="24" font-weight="900" fill="#2563eb">2</text>
+        <text x="116" y="94" font-size="38" font-weight="800" fill="#0f172a">S</text>
+        <text x="142" y="106" font-size="20" font-weight="800" fill="#94a3b8">(1)</text>
+        <text x="168" y="94" font-size="38" font-weight="800" fill="#0f172a">O</text>
+        <text x="198" y="106" font-size="24" font-weight="900" fill="#2563eb">4</text>
+
+        <!-- Подписи со стрелками -->
+        <!-- К коэффициенту 3 -->
+        <path d="M45,104 L55,132" stroke="#e11d48" stroke-width="2" fill="none"/>
+        <rect x="16" y="133" width="150" height="32" rx="5" fill="#ffe4e6" stroke="#fda4af"/>
+        <text x="91" y="146" font-size="8.8" font-weight="bold" fill="#be123c" text-anchor="middle">КОЭФФИЦИЕНТ (большой спереди)</text>
+        <text x="91" y="158" font-size="8.5" fill="#9f1239" text-anchor="middle">Умножает ВСЮ формулу целиком!</text>
+
+        <!-- К индексам 2 и 4 -->
+        <path d="M106,112 L195,132" stroke="#2563eb" stroke-width="2" fill="none"/>
+        <path d="M206,112 L240,132" stroke="#2563eb" stroke-width="2" fill="none"/>
+        <rect x="172" y="133" width="154" height="32" rx="5" fill="#dbeafe" stroke="#93c5fd"/>
+        <text x="249" y="146" font-size="8.8" font-weight="bold" fill="#1d4ed8" text-anchor="middle">ИНДЕКСЫ (маленькие внизу)</text>
+        <text x="249" y="158" font-size="8.5" fill="#1e40af" text-anchor="middle">Число атомов в ОДНОЙ молекуле</text>
+
+        <!-- Выноска про невидимую единицу -->
+        <path d="M152,82 L152,54" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <rect x="52" y="34" width="200" height="19" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <text x="152" y="47" font-size="8.8" font-weight="bold" fill="#475569" text-anchor="middle">Индекс «1» в химии НЕ пишут (S = S₁)!</text>
+
+        <!-- Счётчик справа в карточке 1 -->
+        <rect x="234" y="58" width="92" height="66" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+        <text x="280" y="72" font-size="9" font-weight="bold" fill="#0f172a" text-anchor="middle">Всего атомов:</text>
+        <text x="280" y="87" font-size="9.5" font-weight="bold" fill="#0369a1" text-anchor="middle">H: 3 × 2 = 6</text>
+        <text x="280" y="102" font-size="9.5" font-weight="bold" fill="#0f766e" text-anchor="middle">S: 3 × 1 = 3</text>
+        <text x="280" y="117" font-size="9.5" font-weight="bold" fill="#b45309" text-anchor="middle">O: 3 × 4 = 12</text>
+
+        <!-- Правая часть: Скобки Ca(OH)2 и 2Al(OH)3 -->
+        <rect x="346" y="10" width="324" height="162" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+        <text x="508" y="26" font-size="10.2" font-weight="bold" fill="#14532d" text-anchor="middle">Пример 2: Как раскрывать СКОБКИ — правило «Фонтанчика»</text>
+
+        <!-- Формула Ca(OH)2 -->
+        <text x="364" y="96" font-size="36" font-weight="800" fill="#0f172a">Ca(O</text>
+        <text x="454" y="96" font-size="36" font-weight="800" fill="#0f172a">H)</text>
+        <text x="496" y="108" font-size="26" font-weight="900" fill="#16a34a">2</text>
+
+        <!-- Дуги-стрелки от индекса 2 к O и H -->
+        <path d="M502,76 Q484,46 466,64" stroke="#16a34a" stroke-width="2.2" fill="none"/>
+        <polygon points="466,64 472,59 471,67" fill="#16a34a"/>
+        <path d="M506,76 Q470,34 436,64" stroke="#16a34a" stroke-width="2.2" fill="none"/>
+        <polygon points="436,64 442,59 441,67" fill="#16a34a"/>
+        <text x="458" y="44" font-size="8.8" font-weight="bold" fill="#15803d" text-anchor="middle">Умножает всё в скобках!</text>
+
+        <!-- Разбор Ca(OH)2 -->
+        <rect x="526" y="44" width="134" height="68" rx="6" fill="#ffffff" stroke="#86efac"/>
+        <text x="593" y="58" font-size="9" font-weight="bold" fill="#14532d" text-anchor="middle">В 1 молекуле Ca(OH)₂:</text>
+        <text x="593" y="73" font-size="9.2" font-weight="bold" fill="#334155" text-anchor="middle">Ca = 1 атом (вне скобок)</text>
+        <text x="593" y="88" font-size="9.2" font-weight="bold" fill="#15803d" text-anchor="middle">O = 1 × 2 = 2 атома</text>
+        <text x="593" y="103" font-size="9.2" font-weight="bold" fill="#15803d" text-anchor="middle">H = 1 × 2 = 2 атома</text>
+
+        <!-- Супер-комбо внизу правой карточки -->
+        <rect x="356" y="122" width="304" height="42" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+        <text x="508" y="137" font-size="9.5" font-weight="bold" fill="#14532d" text-anchor="middle">Супер-комбо (коэффициент + скобки): 2Al(OH)₃</text>
+        <text x="508" y="153" font-size="9.2" fill="#166534" font-weight="bold" text-anchor="middle">Сначала скобки (Al=1, O=3, H=3), потом × 2 ⟶ Al=2, O=6, H=6</text>
+      </svg>
+
+      <!-- Визуальное отличие 4O и 2O2 + произношение -->
+      <div class="grid-2" style="margin-top:7px;">
+        <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:8px; padding:6px 9px;">
+          <div style="font-weight:800; font-size:11px; color:#0f172a; margin-bottom:4px;">🔍 Любимый вопрос учителя: чем отличаются <span style="color:#e11d48;">4O</span> и <span style="color:#2563eb;">2O<sub>2</sub></span>?</div>
+          <svg viewBox="0 0 320 54" width="100%" height="52" style="display:block;">
+            <!-- 4O -->
+            <rect x="2" y="2" width="152" height="50" rx="6" fill="#fff1f2" stroke="#fecdd3"/>
+            <circle cx="22" cy="21" r="8.5" fill="#fb7185"/><text x="22" y="24" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="bold">O</text>
+            <circle cx="44" cy="21" r="8.5" fill="#fb7185"/><text x="44" y="24" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="bold">O</text>
+            <circle cx="66" cy="21" r="8.5" fill="#fb7185"/><text x="66" y="24" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="bold">O</text>
+            <circle cx="88" cy="21" r="8.5" fill="#fb7185"/><text x="88" y="24" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="bold">O</text>
+            <text x="124" y="25" font-size="13" font-weight="900" fill="#be123c" text-anchor="middle">4O</text>
+            <text x="78" y="44" font-size="8.2" fill="#9f1239" text-anchor="middle" font-weight="bold">4 отдельных свободных атома</text>
+
+            <!-- 2O2 -->
+            <rect x="162" y="2" width="156" height="50" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+            <!-- пара 1 -->
+            <circle cx="186" cy="21" r="8.5" fill="#3b82f6"/><text x="186" y="24" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="bold">O</text>
+            <circle cx="201" cy="21" r="8.5" fill="#2563eb"/><text x="201" y="24" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="bold">O</text>
+            <!-- пара 2 -->
+            <circle cx="232" cy="21" r="8.5" fill="#3b82f6"/><text x="232" y="24" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="bold">O</text>
+            <circle cx="247" cy="21" r="8.5" fill="#2563eb"/><text x="247" y="24" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="bold">O</text>
+            <text x="286" y="25" font-size="13" font-weight="900" fill="#1d4ed8" text-anchor="middle">2O₂</text>
+            <text x="240" y="44" font-size="8.2" fill="#1e40af" text-anchor="middle" font-weight="bold">2 молекулы (по 2 атома в каждой)</text>
+          </svg>
+        </div>
+
+        <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:8px; padding:6px 9px;">
+          <div style="font-weight:800; font-size:11px; color:#0f172a; margin-bottom:3px;">🗣 Шпаргалка: главные элементы и как их читать</div>
+          <div class="chem-pill-bar">
+            <span class="chem-pill"><b>H</b> [аш] Водород</span>
+            <span class="chem-pill"><b>O</b> [о] Кислород</span>
+            <span class="chem-pill"><b>C</b> [цэ] Углерод</span>
+            <span class="chem-pill"><b>N</b> [эн] Азот</span>
+            <span class="chem-pill"><b>S</b> [эс] Сера</span>
+            <span class="chem-pill"><b>P</b> [пэ] Фосфор</span>
+            <span class="chem-pill"><b>Fe</b> [феррум] Железо</span>
+            <span class="chem-pill"><b>Cu</b> [купрум] Медь</span>
+            <span class="chem-pill"><b>Al</b> Алюминий</span>
+            <span class="chem-pill"><b>Mg</b> Магний</span>
+            <span class="chem-pill"><b>Ca</b> Кальций</span>
+            <span class="chem-pill"><b>Cl</b> [хлор] Хлор</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ловушки -->
+    <div class="traps-box">
+      <div class="traps-title">⚠️ Типичные ошибки на контрольной по формулам:</div>
+      <div class="traps-list">
+        <div class="trap-item">
+          <span class="trap-head">Ошибка 1: Забыли «невидимую 1»</span>
+          Считают сумму всех атомов в HNO<sub>3</sub> как 1 + 3 = 4, забывая про азот N. На самом деле: 1(H) + <b>1(N)</b> + 3(O) = <b>5 атомов</b>!
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Ошибка 2: Скобки умножают не всё</span>
+          В формуле Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> тройка за скобкой умножает <i>только то, что внутри скобок</i>: Al = 2, S = 1 × 3 = 3, O = 4 × 3 = 12.
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Ошибка 3: Сложили вместо умножения</span>
+          В записи 4CO<sub>2</sub> кислорода НЕ 4 + 2 = 6, а 4 × 2 = <b>8 атомов</b> (потому что у нас 4 молекулы, и в каждой по 2 кислорода).
+        </div>
+      </div>
+    </div>
+
+    <!-- Мини-практика -->
+    <div class="practice-box">
+      <div class="practice-header">
+        <span class="practice-title">✍️ Быстрая тренировка (посчитай атомы)</span>
+        <span class="practice-hint">Ответы для самопроверки — на стр. 7</span>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-task">
+          <span class="lvl-tag lvl-1">Уровень 1 • Запиши</span>
+          <div>Запиши с помощью символов, индексов и коэффициентов:<br>
+          а) 4 свободных атома железа: _____<br>
+          б) 3 молекулы воды (в каждой 2 атома водорода и 1 атом кислорода): _____</div>
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-2">Уровень 2 • Коэффициент</span>
+          <div>Сколько атомов <b>каждого</b> элемента содержится в записи <b>4HNO<sub>3</sub></b>?<br>
+          H = ___ шт., N = ___ шт., O = ___ шт.<br>
+          Всего атомов: ___ шт.</div>
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-3">Уровень 3 • Скобки</span>
+          <div>Посчитай количество атомов каждого элемента и <b>общее число всех атомов</b> в одной единице сульфата алюминия <b>Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></b>:<br>
+          Al = ___, S = ___, O = ___. Всего: ___</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Визуальное экспресс-пособие по химии • 8 класс • Специально для Наташи</span>
+    <span><b>Страница 2 из 7</b></span>
+  </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 3: ОТНОСИТЕЛЬНАЯ МОЛЕКУЛЯРНАЯ МАССА (Mr) ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge amber">Тема 3 из 5</span>
+        <h1 class="page-title">Относительная молекулярная масса (M<sub>r</sub>)</h1>
+      </div>
+      <span class="timer-pill">⏱ Время на страницу: 12 минут</span>
+    </div>
+
+    <!-- Главная мысль -->
+    <div class="main-idea amber">
+      <div class="main-idea-label">💡 Главная мысль (аналогия с пакетом из супермаркета)</div>
+      <div class="main-idea-text">
+        Посчитать <b>M<sub>r</sub></b> (читается «эм-эр») — это как посчитать вес пакета с фруктами: ты смотришь в таблице Менделеева вес одного атома каждого вида (<b>A<sub>r</sub></b>), умножаешь на его количество (индекс) и <b>складываешь всё вместе</b>!
+      </div>
+    </div>
+
+    <!-- Схема: Таблица Менделеева + Хлор + Весы -->
+    <div class="visual-card">
+      <div class="section-subtitle">⚖️ Откуда брать вес атомов (A<sub>r</sub>) и как считать M<sub>r</sub> без ошибок</div>
+      
+      <svg viewBox="0 0 680 152" width="100%" height="146" style="display:block; background:#ffffff; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:8px;">
+        <!-- Клетка Кислорода -->
+        <rect x="12" y="12" width="118" height="128" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+        <text x="22" y="34" font-size="22" font-weight="900" fill="#1e40af">O</text>
+        <text x="120" y="32" font-size="16" font-weight="800" fill="#94a3b8" text-anchor="end">8</text>
+        <text x="71" y="64" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">Кислород</text>
+        <rect x="20" y="78" width="102" height="28" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="71" y="97" font-size="14.5" font-weight="900" fill="#1d4ed8" text-anchor="middle">15,999</text>
+        <text x="71" y="128" font-size="10.5" font-weight="900" fill="#15803d" text-anchor="middle">Округляем: Ar = 16</text>
+
+        <!-- Подписи к клетке -->
+        <path d="M124,26 L152,26" stroke="#ef4444" stroke-width="2"/>
+        <text x="156" y="23" font-size="9.2" font-weight="bold" fill="#dc2626">НЕ БЕРИ ЭТО ЧИСЛО!</text>
+        <text x="156" y="34" font-size="8.5" fill="#64748b">Это просто порядковый № (8)</text>
+
+        <path d="M124,92 L152,92" stroke="#2563eb" stroke-width="2"/>
+        <text x="156" y="88" font-size="9.2" font-weight="bold" fill="#1d4ed8">БЕРИ ДРОБНОЕ ЧИСЛО!</text>
+        <text x="156" y="100" font-size="8.5" fill="#334155">И округляй до целого числа</text>
+        <text x="156" y="112" font-size="8.5" fill="#475569">(если после запятой ,9 → вверх)</text>
+
+        <!-- КРАСНЫЙ БЛОК: ИСКЛЮЧЕНИЕ ХЛОР -->
+        <rect x="302" y="12" width="170" height="128" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5"/>
+        <rect x="312" y="4" width="150" height="18" rx="9" fill="#e11d48"/>
+        <text x="387" y="16" font-size="8.8" font-weight="900" fill="#ffffff" text-anchor="middle">🚨 ГЛАВНОЕ ИСКЛЮЧЕНИЕ!</text>
+        <text x="322" y="46" font-size="23" font-weight="900" fill="#be123c">Cl</text>
+        <text x="454" y="43" font-size="13.5" font-weight="700" fill="#9f1239" text-anchor="end">№ 17</text>
+        <text x="387" y="64" font-size="11" font-weight="800" fill="#881337" text-anchor="middle">Хлор (в таблице 35,453)</text>
+        <rect x="318" y="74" width="138" height="32" rx="6" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.5"/>
+        <text x="387" y="96" font-size="15.5" font-weight="900" fill="#be123c" text-anchor="middle">Ar(Cl) = 35,5</text>
+        <text x="387" y="126" font-size="8.8" font-weight="bold" fill="#9f1239" text-anchor="middle">Никогда не округляй до 35 или 36!</text>
+
+        <!-- Шпаргалка самых частых Ar (в 3 аккуратных столбца по X) -->
+        <rect x="484" y="12" width="184" height="128" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="576" y="28" font-size="10" font-weight="800" fill="#92400e" text-anchor="middle">📋 Самые частые Ar в 8 классе:</text>
+        
+        <text x="494" y="48" font-size="10" font-weight="bold" fill="#1e293b">H = 1</text>
+        <text x="552" y="48" font-size="10" font-weight="bold" fill="#1e293b">C = 12</text>
+        <text x="610" y="48" font-size="10" font-weight="bold" fill="#1e293b">N = 14</text>
+
+        <text x="494" y="66" font-size="10" font-weight="bold" fill="#1e293b">O = 16</text>
+        <text x="552" y="66" font-size="10" font-weight="bold" fill="#1e293b">Na = 23</text>
+        <text x="610" y="66" font-size="10" font-weight="bold" fill="#1e293b">Mg = 24</text>
+
+        <text x="494" y="84" font-size="10" font-weight="bold" fill="#1e293b">Al = 27</text>
+        <text x="552" y="84" font-size="10" font-weight="bold" fill="#1e293b">P = 31</text>
+        <text x="610" y="84" font-size="10" font-weight="bold" fill="#1e293b">S = 32</text>
+
+        <text x="494" y="102" font-size="10" font-weight="bold" fill="#1e293b">Ca = 40</text>
+        <text x="552" y="102" font-size="10" font-weight="bold" fill="#1e293b">Fe = 56</text>
+        <text x="610" y="102" font-size="10" font-weight="bold" fill="#1e293b">Cu = 64</text>
+
+        <rect x="492" y="111" width="168" height="21" rx="4" fill="#ffe4e6"/>
+        <text x="576" y="125" font-size="9.8" fill="#be123c" font-weight="900" text-anchor="middle">Cl = 35,5 (всегда с половинкой!)</text>
+      </svg>
+
+      <!-- Пошаговый разбор 2 примеров -->
+      <div class="grid-2">
+        <div class="step-card" style="border-color:#93c5fd; background:#f8fafc;">
+          <span class="step-num" style="background:#2563eb;">Пример 1 • Обычная формула</span>
+          <div style="font-weight:800; font-size:12px; color:#0f172a; margin-bottom:3px;">
+            Найдём M<sub>r</sub>(H<sub>2</sub>SO<sub>4</sub>) — серная кислота:
+          </div>
+          <div style="font-size:11px; line-height:1.4; color:#1e293b;">
+            1) Смотрим состав: <b>2 атома H</b>, <b>1 атом S</b>, <b>4 атома O</b>.<br>
+            2) Умножаем вес каждого на его индекс и складываем:<br>
+            <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; padding:4px 6px; margin-top:4px; font-weight:700; color:#1e3a8a; text-align:center; font-size:11.2px;">
+              M<sub>r</sub>(H<sub>2</sub>SO<sub>4</sub>) = 2·1 + 1·32 + 4·16 = 2 + 32 + 64 = <span style="font-size:13px; color:#e11d48;">98</span>
+            </div>
+            <div style="font-size:9.8px; color:#475569; margin-top:3px;"><i>(У M<sub>r</sub> нет единиц измерения — ни граммов, ни процентов, просто число 98!)</i></div>
+          </div>
+        </div>
+
+        <div class="step-card" style="border-color:#86efac; background:#f8fafc;">
+          <span class="step-num" style="background:#16a34a;">Пример 2 • Формула со скобками</span>
+          <div style="font-weight:800; font-size:12px; color:#0f172a; margin-bottom:3px;">
+            Найдём M<sub>r</sub>(Ca(OH)<sub>2</sub>) — гашёная известь:
+          </div>
+          <div style="font-size:11px; line-height:1.4; color:#1e293b;">
+            1) <b>Лайфхак со скобками:</b> сначала посчитай вес группы внутри скобок (OH) = 16 + 1 = 17, а потом умножь на индекс за скобкой (× 2)!<br>
+            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:6px; padding:4px 6px; margin-top:4px; font-weight:700; color:#14532d; text-align:center; font-size:11.2px;">
+              M<sub>r</sub>(Ca(OH)<sub>2</sub>) = 40 + (16 + 1)·2 = 40 + 17·2 = 40 + 34 = <span style="font-size:13px; color:#15803d;">74</span>
+            </div>
+            <div style="font-size:9.8px; color:#475569; margin-top:3px;"><i>(Либо раскрой скобки сразу: Ca = 40, O = 16·2 = 32, H = 1·2 = 2 ⟶ 40+32+2=74)</i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ловушки -->
+    <div class="traps-box">
+      <div class="traps-title">⚠️ На чём чаще всего теряют баллы при расчёте M<sub>r</sub>:</div>
+      <div class="traps-list">
+        <div class="trap-item">
+          <span class="trap-head">Ловушка 1: Взяли порядковый №</span>
+          Увидев кислород O, пишут 8 вместо 16, или у углерода C пишут 6 вместо 12. Всегда проверяй: A<sub>r</sub> почти всегда <i>в 2 раза больше</i> порядкового номера (кроме H=1).
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Ловушка 2: Порядок действий</span>
+          В примере 32 + 4 · 16 сначала делают <b>умножение</b> (4 · 16 = 64), а уже потом сложение (32 + 64 = 96). Не складывай 32 + 4!
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Ловушка 3: Коэффициент спереди</span>
+          Если просят найти M<sub>r</sub> вещества в уравнении, где написано 5H<sub>2</sub>O, то M<sub>r</sub> считается <b>только для одной молекулы</b> H<sub>2</sub>O (= 18). На 5 умножать не надо!
+        </div>
+      </div>
+    </div>
+
+    <!-- Мини-практика -->
+    <div class="practice-box">
+      <div class="practice-header">
+        <span class="practice-title">✍️ Быстрая тренировка (посчитай M<sub>r</sub>)</span>
+        <span class="practice-hint">Ответы и проверка по шагам — на стр. 7</span>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-task">
+          <span class="lvl-tag lvl-1">Уровень 1 • Разминка</span>
+          <div>Вычисли относительную молекулярную массу:<br>
+          а) углекислого газа CO<sub>2</sub>: _______<br>
+          б) гидроксида натрия NaOH: _______</div>
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-2">Уровень 2 • Вспомни про Хлор!</span>
+          <div>Вычисли M<sub>r</sub> хлорида меди(II) <b>CuCl<sub>2</sub></b> (посмотри A<sub>r</sub>(Cu) и A<sub>r</sub>(Cl) в шпаргалке выше):<br>
+          M<sub>r</sub>(CuCl<sub>2</sub>) = ___________________</div>
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-3">Уровень 3 • Босс со скобками</span>
+          <div>Вычисли M<sub>r</sub> фосфата кальция <b>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></b>:<br>
+          Подсказка: 3 · 40 + (31 + 16 · 4) · 2 =<br>
+          Ответ: _______________</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Визуальное экспресс-пособие по химии • 8 класс • Специально для Наташи</span>
+    <span><b>Страница 3 из 7</b></span>
+  </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 4: МАССОВАЯ ДОЛЯ ЭЛЕМЕНТА (w) ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge purple">Тема 4 из 5</span>
+        <h1 class="page-title">Массовая доля элемента в веществе (w)</h1>
+      </div>
+      <span class="timer-pill">⏱ Время: 15 минут (после неё — перерыв 5 мин! ☕)</span>
+    </div>
+
+    <!-- Главная мысль -->
+    <div class="main-idea purple">
+      <div class="main-idea-label">💡 Главная мысль (аналогия с шоколадкой с орехами)</div>
+      <div class="main-idea-text">
+        Представь плитку шоколада весом <b>100 г</b>, в которой лежит <b>20 г</b> орехов. Какую часть (в процентах) занимают орехи? <span class="fraction"><span class="top">20</span><span class="bottom">100</span></span> · 100% = 20%. В химии <b>массовая доля (w, читается «омега»)</b> — это то же самое: мы делим <b>вес всех атомов нужного элемента</b> на <b>общий вес всей молекулы (M<sub>r</sub>)</b> и умножаем на 100%!
+      </div>
+    </div>
+
+    <!-- Визуальная формула + Круговая диаграмма -->
+    <div class="visual-card">
+      <div class="section-subtitle">🍕 Единственная формула, которую нужно знать, и как она выглядит на картинке</div>
+
+      <svg viewBox="0 0 680 146" width="100%" height="140" style="display:block; background:#ffffff; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:8px;">
+        <!-- Левая часть: Большая формула с подписями -->
+        <rect x="10" y="10" width="382" height="126" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+        <text x="201" y="28" font-size="10.5" font-weight="800" fill="#5b21b6" text-anchor="middle">ГЛАВНАЯ ФОРМУЛА МАССОВОЙ ДОЛИ:</text>
+
+        <!-- Сама формула -->
+        <text x="34" y="80" font-size="23" font-weight="900" fill="#4c1d95">w(Эл) =</text>
+        
+        <!-- Числитель -->
+        <rect x="132" y="40" width="156" height="28" rx="5" fill="#dbeafe" stroke="#60a5fa"/>
+        <text x="210" y="59" font-size="15" font-weight="900" fill="#1e40af" text-anchor="middle">n · Ar(Элемента)</text>
+
+        <!-- Дробная черта -->
+        <line x1="126" y1="74" x2="294" y2="74" stroke="#1e293b" stroke-width="2.5"/>
+
+        <!-- Знаменатель -->
+        <rect x="132" y="80" width="156" height="28" rx="5" fill="#fef3c7" stroke="#fbbf24"/>
+        <text x="210" y="99" font-size="14.5" font-weight="900" fill="#92400e" text-anchor="middle">Mr(Вещества)</text>
+
+        <!-- * 100% -->
+        <text x="304" y="80" font-size="19" font-weight="900" fill="#be123c">· 100%</text>
+
+        <!-- Пояснения внизу левого блока -->
+        <text x="201" y="125" font-size="9.2" fill="#334155" font-weight="bold" text-anchor="middle">где n — ИНДЕКС элемента (сколько его штук), а Mr — масса всей молекулы</text>
+
+        <!-- Правая часть: Пицца / Круг на примере SO2 -->
+        <rect x="402" y="10" width="268" height="126" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="536" y="26" font-size="10" font-weight="800" fill="#0f172a" text-anchor="middle">Наглядный пример: газ SO₂ (Mr = 64)</text>
+
+        <!-- Круг пополам -->
+        <path d="M454,78 L454,40 A38,38 0 0,0 454,116 Z" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+        <path d="M454,78 L454,40 A38,38 0 0,1 454,116 Z" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+        <text x="435" y="76" font-size="10" font-weight="900" fill="#fff" text-anchor="middle">S</text>
+        <text x="435" y="88" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">50%</text>
+        <text x="473" y="76" font-size="10" font-weight="900" fill="#fff" text-anchor="middle">O₂</text>
+        <text x="473" y="88" font-size="8.5" font-weight="bold" fill="#fff" text-anchor="middle">50%</text>
+
+        <!-- Расчёт рядом с кругом (без HTML-тегов внутри SVG text!) -->
+        <text x="504" y="50" font-size="9.5" font-weight="bold" fill="#1e293b">1) Mr(SO₂) = 32 + 16·2 = 64</text>
+        <text x="504" y="70" font-size="9.5" font-weight="bold" fill="#b45309">2) w(S) = (1·32 / 64)·100% = 50%</text>
+        <text x="504" y="90" font-size="9.5" font-weight="bold" fill="#1d4ed8">3) w(O) = (2·16 / 64)·100% = 50%</text>
+        <rect x="504" y="100" width="154" height="24" rx="5" fill="#dcfce7" stroke="#86efac"/>
+        <text x="581" y="115" font-size="9.2" font-weight="bold" fill="#166534" text-anchor="middle">Проверка: 50% + 50% = 100%!</text>
+      </svg>
+
+      <!-- Пошаговый алгоритм оформления задачи -->
+      <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:8px; padding:6px 9px;">
+        <div style="font-weight:800; font-size:11px; color:#4c1d95; margin-bottom:5px;">
+          📝 Образец идеального оформления задачи на контрольной: «Найдите массовые доли элементов в воде H<sub>2</sub>O»
+        </div>
+        <div class="grid-3">
+          <div class="step-card" style="background:#f8fafc;">
+            <span class="step-num">Шаг 1 • Находим весь вес (Mr)</span>
+            <div style="font-size:11px; margin-top:2px;">
+              Выписываем A<sub>r</sub>(H) = 1, A<sub>r</sub>(O) = 16.<br>
+              Считаем общую массу молекулы:<br>
+              <b>M<sub>r</sub>(H<sub>2</sub>O) = 2 · 1 + 16 = 18</b>
+            </div>
+          </div>
+          <div class="step-card" style="background:#f8fafc;">
+            <span class="step-num">Шаг 2 • Доля 1-го элемента</span>
+            <div style="font-size:11px; margin-top:2px;">
+              Водорода в формуле <b>2 штуки</b>:<br>
+              w(H) = <span class="fraction"><span class="top">2 · 1</span><span class="bottom">18</span></span> · 100% = <span class="fraction"><span class="top">2</span><span class="bottom">18</span></span> · 100% ≈ <b>11,1%</b><br>
+              <span style="font-size:9.5px; color:#64748b;">(в долях единицы это 0,111)</span>
+            </div>
+          </div>
+          <div class="step-card" style="background:#f8fafc;">
+            <span class="step-num">Шаг 3 • 2-й элемент + Проверка</span>
+            <div style="font-size:11px; margin-top:2px;">
+              w(O) = <span class="fraction"><span class="top">1 · 16</span><span class="bottom">18</span></span> · 100% ≈ <b>88,9%</b><br>
+              <b>Лайфхак:</b> можно просто вычесть из 100%: 100% − 11,1% = <b>88,9%</b>!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ловушки -->
+    <div class="traps-box">
+      <div class="traps-title">⚠️ 3 главные ловушки в задачах на массовую долю (w):</div>
+      <div class="traps-list">
+        <div class="trap-item">
+          <span class="trap-head">Ловушка 1: Забыли индекс сверху!</span>
+          Ищут долю железа в Fe<sub>2</sub>O<sub>3</sub> (M<sub>r</sub> = 160) и делят <span class="fraction"><span class="top">56</span><span class="bottom">160</span></span> вместо <span class="fraction"><span class="top"><b>2 · 56</b></span><span class="bottom">160</span></span> = <span class="fraction"><span class="top">112</span><span class="bottom">160</span></span> = 70%. Всегда умножай A<sub>r</sub> на индекс элемента!
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Ловушка 2: Доли или проценты?</span>
+          Если при делении получилось 0,7 — это ответ в <i>долях единицы</i>. Чтобы перевести в <i>проценты</i>, умножь на 100 (перенеси запятую на 2 знака вправо): 0,7 ⟶ <b>70%</b>.
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Ловушка 3: Самопроверка на 100%</span>
+          Сумма процентов всех элементов в веществе <b>всегда равна 100%</b>. Если у тебя вышло больше 100%, ты случайно поделила большее число на меньшее!
+        </div>
+      </div>
+    </div>
+
+    <!-- Мини-практика -->
+    <div class="practice-box">
+      <div class="practice-header">
+        <span class="practice-title">✍️ Быстрая тренировка (после решения сделай перерыв 5 минут! ☕)</span>
+        <span class="practice-hint">Ответы и разбор — на стр. 7</span>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-task">
+          <span class="lvl-tag lvl-1">Уровень 1 • База</span>
+          <div>Вычисли массовую долю меди w(Cu) в оксиде меди(II) <b>CuO</b> (A<sub>r</sub>(Cu)=64, A<sub>r</sub>(O)=16):<br>
+          1) M<sub>r</sub>(CuO) = _____<br>
+          2) w(Cu) = _______________ %</div>
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-2">Уровень 2 • Не забудь индекс!</span>
+          <div>Вычисли массовую долю алюминия w(Al) в глинозёме <b>Al<sub>2</sub>O<sub>3</sub></b> (A<sub>r</sub>(Al)=27, A<sub>r</sub>(O)=16, округли до десятых):<br>
+          1) M<sub>r</sub>(Al<sub>2</sub>O<sub>3</sub>) = _____<br>
+          2) w(Al) = _______________ %</div>
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-3">Уровень 3 • На смекалку</span>
+          <div>Где массовая доля железа w(Fe) больше: в <b>FeO</b> или в <b>Fe<sub>2</sub>O<sub>3</sub></b>? (A<sub>r</sub>(Fe)=56). Попробуй сначала догадаться логически, а потом проверь расчётом!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Визуальное экспресс-пособие по химии • 8 класс • Специально для Наташи</span>
+    <span><b>Страница 4 из 7</b></span>
+  </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 5: ТИПЫ ХИМИЧЕСКИХ РЕАКЦИЙ ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge rose">Тема 5 из 5</span>
+        <h1 class="page-title">4 типа химических реакций («Школьная дискотека»)</h1>
+      </div>
+      <span class="timer-pill">⏱ Время на страницу: 10 минут</span>
+    </div>
+
+    <!-- Главная мысль -->
+    <div class="main-idea rose">
+      <div class="main-idea-label">💡 Главная мысль (определяем тип реакции за 3 секунды без зубрёжки!)</div>
+      <div class="main-idea-text">
+        Тебе <b>не нужно знать сложные названия веществ</b>, чтобы определить тип реакции! Просто посмотри, сколько веществ стоит <b>ДО стрелки</b> и сколько стало <b>ПОСЛЕ стрелки</b>, и представь, что элементы — это люди на танцах, которые сходятся в пары, расходятся или меняются партнёрами.
+      </div>
+    </div>
+
+    <!-- Сетка 2х2: 4 типа реакций -->
+    <div class="visual-card">
+      <div class="section-subtitle">💃 Визуальная шпаргалка «Танцы химических элементов»</div>
+      <div class="rxn-grid">
+        
+        <!-- 1. Соединение -->
+        <div class="rxn-card" style="border-color:#60a5fa; background:linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);">
+          <div class="rxn-card-header">
+            <span class="rxn-name" style="color:#1d4ed8;">1. Реакция СОЕДИНЕНИЯ</span>
+            <span class="rxn-clue" style="background:#dbeafe; color:#1e40af;">Слева несколько ⟶ Справа ОДНО</span>
+          </div>
+          <div style="font-size:10.8px; color:#334155; margin-bottom:4px;">
+            <b>Жизнь:</b> Два человека пришли по одному и встали в одну пару (или собрали 1 бургер из разных продуктов). <i>В правой части уравнения НЕТ знака «+»!</i>
+          </div>
+          <svg viewBox="0 0 300 42" width="100%" height="40">
+            <circle cx="45" cy="21" r="13.5" fill="#3b82f6"/><text x="45" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">A</text>
+            <text x="75" y="26" font-size="15" font-weight="bold" fill="#334155" text-anchor="middle">+</text>
+            <circle cx="105" cy="21" r="13.5" fill="#f59e0b"/><text x="105" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">B</text>
+            <text x="148" y="25" font-size="15" font-weight="bold" fill="#1d4ed8" text-anchor="middle">⟶</text>
+            <circle cx="195" cy="21" r="13.5" fill="#3b82f6"/><text x="195" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">A</text>
+            <circle cx="220" cy="21" r="13.5" fill="#f59e0b"/><text x="220" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">B</text>
+            <text x="268" y="24" font-size="9.2" font-weight="bold" fill="#1e40af" text-anchor="middle">(Одно!)</text>
+          </svg>
+          <div class="rxn-eq">
+            2<span style="color:#2563eb;">Mg</span> + <span style="color:#d97706;">O<sub>2</sub></span> ⟶ 2<span style="color:#2563eb;">Mg</span><span style="color:#d97706;">O</span>
+          </div>
+        </div>
+
+        <!-- 2. Разложение -->
+        <div class="rxn-card" style="border-color:#f472b6; background:linear-gradient(180deg, #fdf2f8 0%, #ffffff 100%);">
+          <div class="rxn-card-header">
+            <span class="rxn-name" style="color:#be185d;">2. Реакция РАЗЛОЖЕНИЯ</span>
+            <span class="rxn-clue" style="background:#fce7f3; color:#9d174d;">Слева ОДНО ⟶ Справа несколько</span>
+          </div>
+          <div style="font-size:10.8px; color:#334155; margin-bottom:4px;">
+            <b>Жизнь:</b> Пара поссорилась и разошлась в разные стороны (или LEGO-домик разобрали на детальки). <i>В левой части уравнения НЕТ знака «+»!</i>
+          </div>
+          <svg viewBox="0 0 300 42" width="100%" height="40">
+            <text x="32" y="24" font-size="9.2" font-weight="bold" fill="#9d174d" text-anchor="middle">(Одно!)</text>
+            <circle cx="75" cy="21" r="13.5" fill="#ec4899"/><text x="75" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">A</text>
+            <circle cx="100" cy="21" r="13.5" fill="#8b5cf6"/><text x="100" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">B</text>
+            <text x="145" y="25" font-size="15" font-weight="bold" fill="#be185d" text-anchor="middle">⟶</text>
+            <circle cx="190" cy="21" r="13.5" fill="#ec4899"/><text x="190" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">A</text>
+            <text x="220" y="26" font-size="15" font-weight="bold" fill="#334155" text-anchor="middle">+</text>
+            <circle cx="250" cy="21" r="13.5" fill="#8b5cf6"/><text x="250" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">B</text>
+          </svg>
+          <div class="rxn-eq">
+            2<span style="color:#db2777;">H<sub>2</sub></span><span style="color:#7c3aed;">O</span> ⟶ 2<span style="color:#db2777;">H<sub>2</sub></span> + <span style="color:#7c3aed;">O<sub>2</sub></span>
+          </div>
+        </div>
+
+        <!-- 3. Замещение -->
+        <div class="rxn-card" style="border-color:#34d399; background:linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);">
+          <div class="rxn-card-header">
+            <span class="rxn-name" style="color:#047857;">3. Реакция ЗАМЕЩЕНИЯ</span>
+            <span class="rxn-clue" style="background:#d1fae5; color:#065f46;">Одиночка + Пара ⟶ Новая пара + Одиночка</span>
+          </div>
+          <div style="font-size:10.8px; color:#334155; margin-bottom:4px;">
+            <b>Жизнь:</b> Танцует пара (BC), подходит смелый одиночка (A) и <b>замещает</b> одного партнёра! <i>Маркер: одно вещество простое (из 1 элемента), другое сложное.</i>
+          </div>
+          <svg viewBox="0 0 300 42" width="100%" height="40">
+            <circle cx="28" cy="21" r="13.5" fill="#10b981"/><text x="28" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">A</text>
+            <text x="54" y="26" font-size="14" font-weight="bold" fill="#334155" text-anchor="middle">+</text>
+            <circle cx="80" cy="21" r="13.5" fill="#f97316"/><text x="80" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">B</text>
+            <circle cx="105" cy="21" r="13.5" fill="#64748b"/><text x="105" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+            <text x="142" y="25" font-size="15" font-weight="bold" fill="#047857" text-anchor="middle">⟶</text>
+            <circle cx="178" cy="21" r="13.5" fill="#10b981"/><text x="178" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">A</text>
+            <circle cx="203" cy="21" r="13.5" fill="#6474b8"/><text x="203" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+            <text x="232" y="26" font-size="14" font-weight="bold" fill="#334155" text-anchor="middle">+</text>
+            <circle cx="260" cy="21" r="13.5" fill="#f97316"/><text x="260" y="25" font-size="11.5" fill="#fff" font-weight="bold" text-anchor="middle">B</text>
+          </svg>
+          <div class="rxn-eq">
+            <span style="color:#059669;">Zn</span> + 2<span style="color:#ea580c;">H</span><span style="color:#475569;">Cl</span> ⟶ <span style="color:#059669;">Zn</span><span style="color:#475569;">Cl<sub>2</sub></span> + <span style="color:#ea580c;">H<sub>2</sub></span>
+          </div>
+        </div>
+
+        <!-- 4. Обмен -->
+        <div class="rxn-card" style="border-color:#fbbf24; background:linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);">
+          <div class="rxn-card-header">
+            <span class="rxn-name" style="color:#b45309;">4. Реакция ОБМЕНА</span>
+            <span class="rxn-clue" style="background:#fef3c7; color:#92400e;">Пара + Пара ⟶ Новая пара + Новая пара</span>
+          </div>
+          <div style="font-size:10.8px; color:#334155; margin-bottom:4px;">
+            <b>Жизнь:</b> Две танцующие пары решили <b>обменяться</b> своими партнёрами. <i>Маркер: ВСЕ 4 вещества сложные (состоят минимум из двух элементов).</i>
+          </div>
+          <svg viewBox="0 0 300 42" width="100%" height="40">
+            <circle cx="22" cy="21" r="12.5" fill="#2563eb"/><text x="22" y="25" font-size="10.5" fill="#fff" font-weight="bold" text-anchor="middle">A</text>
+            <circle cx="45" cy="21" r="12.5" fill="#ec4899"/><text x="45" y="25" font-size="10.5" fill="#fff" font-weight="bold" text-anchor="middle">B</text>
+            <text x="68" y="26" font-size="14" font-weight="bold" fill="#334155" text-anchor="middle">+</text>
+            <circle cx="91" cy="21" r="12.5" fill="#10b981"/><text x="91" y="25" font-size="10.5" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+            <circle cx="114" cy="21" r="12.5" fill="#f59e0b"/><text x="114" y="25" font-size="10.5" fill="#fff" font-weight="bold" text-anchor="middle">D</text>
+            <text x="147" y="25" font-size="15" font-weight="bold" fill="#b45309" text-anchor="middle">⟶</text>
+            <circle cx="180" cy="21" r="12.5" fill="#2563eb"/><text x="180" y="25" font-size="10.5" fill="#fff" font-weight="bold" text-anchor="middle">A</text>
+            <circle cx="203" cy="21" r="12.5" fill="#f59e0b"/><text x="203" y="25" font-size="10.5" fill="#fff" font-weight="bold" text-anchor="middle">D</text>
+            <text x="226" y="26" font-size="14" font-weight="bold" fill="#334155" text-anchor="middle">+</text>
+            <circle cx="249" cy="21" r="12.5" fill="#10b981"/><text x="249" y="25" font-size="10.5" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+            <circle cx="272" cy="21" r="12.5" fill="#ec4899"/><text x="272" y="25" font-size="10.5" fill="#fff" font-weight="bold" text-anchor="middle">B</text>
+          </svg>
+          <div class="rxn-eq">
+            <span style="color:#2563eb;">Na</span><span style="color:#db2777;">OH</span> + <span style="color:#059669;">H</span><span style="color:#d97706;">Cl</span> ⟶ <span style="color:#2563eb;">Na</span><span style="color:#d97706;">Cl</span> + <span style="color:#059669;">H</span><span style="color:#db2777;">OH</span> <span style="font-size:10px; color:#64748b;">(это H<sub>2</sub>O)</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Ловушки -->
+    <div class="traps-box">
+      <div class="traps-title">⚠️ Как не перепутать типы реакций на контрольной:</div>
+      <div class="traps-list">
+        <div class="trap-item">
+          <span class="trap-head">Замещение или Обмен?</span>
+          И там, и там «2 вещества слева ⟶ 2 вещества справа». Секрет: ищи <b>одиночку</b> (простое вещество из одного вида букв: Fe, Zn, H<sub>2</sub>, Cu). Есть одиночка — <b>Замещение</b>. Нет одиночек — <b>Обмен</b>!
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Ловушка: 2CO + O<sub>2</sub> ⟶ 2CO<sub>2</sub></span>
+          Ученики видят простое вещество O<sub>2</sub> и пишут «Замещение». Стоп! Посмотри направо: после стрелки получилось всего <b>ОДНО вещество</b> (CO<sub>2</sub>). Значит, это <b>Соединение</b>!
+        </div>
+        <div class="trap-item">
+          <span class="trap-head">Коэффициенты не меняют тип!</span>
+          Большие цифры перед формулами (2H<sub>2</sub>O) нужны только для уравнивания атомов. На тип реакции влияют только знаки «+» и количество самих веществ.
+        </div>
+      </div>
+    </div>
+
+    <!-- Мини-практика -->
+    <div class="practice-box">
+      <div class="practice-header">
+        <span class="practice-title">✍️ Быстрая тренировка (угадай тип за 10 секунд)</span>
+        <span class="practice-hint">Ответы для самопроверки — на стр. 7</span>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-task">
+          <span class="lvl-tag lvl-1">Уровень 1 • База</span>
+          <div>Определи тип реакции:<br>
+          а) 2HgO ⟶ 2Hg + O<sub>2</sub><br>
+          Тип: ____________________<br>
+          б) 4P + 5O<sub>2</sub> ⟶ 2P<sub>2</sub>O<sub>5</sub><br>
+          Тип: ____________________</div>
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-2">Уровень 2 • Одиночка или пары?</span>
+          <div>Определи тип каждой реакции:<br>
+          а) Fe + CuSO<sub>4</sub> ⟶ FeSO<sub>4</sub> + Cu<br>
+          Тип: ____________________<br>
+          б) BaCl<sub>2</sub> + Na<sub>2</sub>SO<sub>4</sub> ⟶ BaSO<sub>4</sub> + 2NaCl<br>
+          Тип: ____________________</div>
+        </div>
+        <div class="practice-task">
+          <span class="lvl-tag lvl-3">Уровень 3 • С подвохом</span>
+          <div>Посмотри на реакцию:<br>
+          <b>2NO + O<sub>2</sub> ⟶ 2NO<sub>2</sub></b><br>
+          Слева есть простое вещество O<sub>2</sub>, но это НЕ замещение. Почему? Какой это тип реакции?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Визуальное экспресс-пособие по химии • 8 класс • Специально для Наташи</span>
+    <span><b>Страница 5 из 7</b></span>
+  </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 6: ФИНАЛЬНАЯ МИНИ-КОНТРОЛЬНАЯ ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge emerald">Финальная репетиция</span>
+        <h1 class="page-title">Мини-контрольная работа для Наташи (5 заданий)</h1>
+      </div>
+      <span class="timer-pill">⏱ Время на решение: 13 минут</span>
+    </div>
+
+    <div style="font-size:11.5px; color:#334155; margin-bottom:6px;">
+      🎯 <b>Правила игры:</b> Представь, что ты уже на уроке. Отложи страницы 1–5 и реши эти 5 заданий (ровно по одному на каждую тему). Все нужные атомные массы (A<sub>r</sub>) уже выписаны для тебя в жёлтой плашке ниже!
+    </div>
+
+    <!-- Справочник Ar -->
+    <div class="ar-bar">
+      <span style="font-weight:800; color:#92400e;">📌 Справочные данные (A<sub>r</sub>):</span>
+      <span><b>H</b> = 1</span>
+      <span><b>C</b> = 12</span>
+      <span><b>O</b> = 16</span>
+      <span><b>Mg</b> = 24</span>
+      <span><b>Al</b> = 27</span>
+      <span><b>S</b> = 32</span>
+      <span style="color:#be123c; font-weight:800; background:#ffe4e6; padding:1px 6px; border-radius:4px;">Cl = 35,5</span>
+      <span><b>Fe</b> = 56</span>
+    </div>
+
+    <!-- Задание 1 -->
+    <div class="test-task-box">
+      <div class="test-task-head">
+        <span class="test-task-num">Задание 1. Физические и химические явления</span>
+        <span class="test-score">1 балл</span>
+      </div>
+      <div style="font-size:11.5px; margin-bottom:4px;">
+        Из предложенного списка выбери <b>ТОЛЬКО химические явления</b> (запиши их номера) и рядом с каждым кратко укажи главный <b>признак реакции</b>:
+        <div style="background:#f8fafc; padding:5px 8px; border-radius:6px; margin:4px 0; font-size:11.1px; border:1px solid #e2e8f0;">
+          <b>1)</b> Замерзание воды в луже зимой; &nbsp;&nbsp; <b>2)</b> Почернение серебряной ложки на воздухе; &nbsp;&nbsp; <b>3)</b> Растирание кусочка мела в порошок;<br>
+          <b>4)</b> Горение дров в камине; &nbsp;&nbsp; <b>5)</b> Выпадение творожистых хлопьев при скисании молока.
+        </div>
+      </div>
+      <div class="write-lines">Ответ (номера и признаки): </div>
+      <div class="write-lines"></div>
+    </div>
+
+    <!-- Задание 2 -->
+    <div class="test-task-box">
+      <div class="test-task-head">
+        <span class="test-task-num">Задание 2. Химические формулы, индексы, коэффициенты и скобки</span>
+        <span class="test-score">1 балл</span>
+      </div>
+      <div style="font-size:11.5px;">
+        <b>а)</b> Объясни своими словами, что означает запись <b>5H<sub>2</sub>O</b> и чем она отличается от записи <b>10H</b>?<br>
+        <div class="write-lines"></div>
+        <div style="margin-top:4px;">
+          <b>б)</b> Посчитай, сколько атомов <b>каждого элемента</b> и сколько <b>всего атомов</b> содержится в записи <b>2Fe(OH)<sub>3</sub></b>:
+        </div>
+        <div class="write-lines">Число атомов: Fe = _______ , O = _______ , H = _______ . Общее число всех атомов = _______ .</div>
+      </div>
+    </div>
+
+    <!-- Задание 3 -->
+    <div class="test-task-box">
+      <div class="test-task-head">
+        <span class="test-task-num">Задание 3. Относительная молекулярная масса (M<sub>r</sub>)</span>
+        <span class="test-score">1 балл</span>
+      </div>
+      <div style="font-size:11.5px;">
+        Вычисли относительную молекулярную массу (M<sub>r</sub>) для двух веществ (запиши расчёт по действиям):<br>
+        <div class="grid-2" style="margin-top:4px;">
+          <div>
+            <b>а)</b> Хлорида алюминия <b>AlCl<sub>3</sub></b> <i>(внимание на хлор!)</i>:
+            <div class="write-lines">M<sub>r</sub>(AlCl<sub>3</sub>) = </div>
+          </div>
+          <div>
+            <b>б)</b> Карбоната магния <b>MgCO<sub>3</sub></b>:
+            <div class="write-lines">M<sub>r</sub>(MgCO<sub>3</sub>) = </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задание 4 -->
+    <div class="test-task-box">
+      <div class="test-task-head">
+        <span class="test-task-num">Задание 4. Массовая доля элемента в веществе (w)</span>
+        <span class="test-score">1 балл</span>
+      </div>
+      <div style="font-size:11.5px;">
+        Вычисли массовую долю <b>каждого элемента</b> (в процентах, ответ округли до целых) в оксиде серы(VI) — <b>SO<sub>3</sub></b>:<br>
+        <div class="write-lines">Шаг 1. Находим M<sub>r</sub>(SO<sub>3</sub>) = </div>
+        <div class="write-lines">Шаг 2. Находим w(S) = </div>
+        <div class="write-lines">Шаг 3. Находим w(O) = </div>
+      </div>
+    </div>
+
+    <!-- Задание 5 -->
+    <div class="test-task-box" style="margin-bottom:0;">
+      <div class="test-task-head">
+        <span class="test-task-num">Задание 5. Типы химических реакций</span>
+        <span class="test-score">1 балл</span>
+      </div>
+      <div style="font-size:11.5px;">
+        Установи соответствие между схемой химической реакции и её типом:
+        <div class="grid-2" style="margin-top:4px; background:#f8fafc; padding:6px 10px; border-radius:6px; border:1px solid #e2e8f0;">
+          <div>
+            <b>А)</b> Cu(OH)<sub>2</sub> ⟶ CuO + H<sub>2</sub>O<br>
+            <b>Б)</b> Mg + H<sub>2</sub>SO<sub>4</sub> ⟶ MgSO<sub>4</sub> + H<sub>2</sub><br>
+            <b>В)</b> CaO + H<sub>2</sub>O ⟶ Ca(OH)<sub>2</sub><br>
+            <b>Г)</b> AgNO<sub>3</sub> + HCl ⟶ AgCl + HNO<sub>3</sub>
+          </div>
+          <div>
+            <b>Типы реакций:</b><br>
+            <b>1)</b> Реакция соединения &nbsp;&nbsp;&nbsp;&nbsp; <b>3)</b> Реакция замещения<br>
+            <b>2)</b> Реакция разложения &nbsp;&nbsp;&nbsp; <b>4)</b> Реакция обмена<br>
+            <div style="margin-top:6px; font-weight:800; color:#1e1b4b; white-space:nowrap;">
+              Ответ: &nbsp; А — [ ___ ] &nbsp; Б — [ ___ ] &nbsp; В — [ ___ ] &nbsp; Г — [ ___ ]
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Визуальное экспресс-пособие по химии • 8 класс • Специально для Наташи</span>
+    <span><b>Страница 6 из 7</b></span>
+  </div>
+</div>
+
+<!-- ==================== СТРАНИЦА 7: ОТВЕТЫ И ПОДРОБНЫЙ РАЗБОР ==================== -->
+<div class="page">
+  <div>
+    <div class="page-header">
+      <div class="header-left">
+        <span class="topic-badge slate">Ключи и самопроверка</span>
+        <h1 class="page-title">Ответы и подробный разбор всех заданий</h1>
+      </div>
+      <span class="timer-pill">⏱ Время на проверку: 5 минут</span>
+    </div>
+
+    <!-- Ответы к мини-практике со страниц 1-5 -->
+    <div class="section-subtitle" style="margin-bottom:4px;">✅ Ответы к быстрым тренировкам со страниц 1–5:</div>
+    <div class="mini-ans-grid">
+      <div class="mini-ans-col">
+        <span class="col-head">Стр. 1 (Явления)</span>
+        <b>Ур. 1:</b> а) Х; б) Ф; в) Х; г) Ф.<br>
+        <b>Ур. 2:</b> а) смена цвета (чай светлеет); б) выделение газа (пузырьки).<br>
+        <b>Ур. 3:</b> пудра — <b>Ф</b> (форма), корочка — <b>Х</b> (цвет, запах, новое в-во).
+      </div>
+      <div class="mini-ans-col">
+        <span class="col-head">Стр. 2 (Формулы)</span>
+        <b>Ур. 1:</b> а) 4Fe; б) 3H<sub>2</sub>O.<br>
+        <b>Ур. 2 (4HNO<sub>3</sub>):</b> H = 4, N = 4, O = 12. Всего: <b>20</b>.<br>
+        <b>Ур. 3 (Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>):</b> Al = 2, S = 3, O = 12. Всего: 2 + 3 + 12 = <b>17</b>.
+      </div>
+      <div class="mini-ans-col">
+        <span class="col-head">Стр. 3 (Масса M<sub>r</sub>)</span>
+        <b>Ур. 1:</b> M<sub>r</sub>(CO<sub>2</sub>) = 12 + 32 = <b>44</b>; M<sub>r</sub>(NaOH) = 23 + 16 + 1 = <b>40</b>.<br>
+        <b>Ур. 2:</b> M<sub>r</sub>(CuCl<sub>2</sub>) = 64 + 35,5·2 = <b>135</b>.<br>
+        <b>Ур. 3:</b> 120 + 95·2 = <b>310</b>.
+      </div>
+      <div class="mini-ans-col">
+        <span class="col-head">Стр. 4 (Доля w, %)</span>
+        <b>Ур. 1 (CuO):</b> M<sub>r</sub>=80; w(Cu) = 64/80 · 100% = <b>80%</b>.<br>
+        <b>Ур. 2 (Al<sub>2</sub>O<sub>3</sub>):</b> M<sub>r</sub>=102; w(Al) = 54/102 · 100% ≈ <b>52,9%</b>.<br>
+        <b>Ур. 3:</b> В FeO больше! (56/72 ≈ <b>77,8%</b> против 112/160 = <b>70%</b> в Fe<sub>2</sub>O<sub>3</sub>).
+      </div>
+      <div class="mini-ans-col">
+        <span class="col-head">Стр. 5 (Реакции)</span>
+        <b>Ур. 1:</b> а) Разложение; б) Соединение.<br>
+        <b>Ур. 2:</b> а) Замещение (одиночка Fe); б) Обмен (две пары).<br>
+        <b>Ур. 3:</b> <b>Соединение</b>, т.к. справа получилось ОДНО вещество (NO<sub>2</sub>).
+      </div>
+    </div>
+
+    <!-- Подробный разбор Мини-контрольной со стр. 6 -->
+    <div class="section-subtitle" style="margin-bottom:4px;">🏆 Пошаговый разбор Финальной мини-контрольной (со страницы 6):</div>
+
+    <div class="ans-block">
+      <b>Задание 1 (Явления и признаки):</b> Правильный выбор — <b>2, 4, 5</b>.<br>
+      • <b>2) Почернение серебряной ложки</b> — химическое явление (признак: <i>изменение цвета</i> — появился тёмный налёт).<br>
+      • <b>4) Горение дров в камине</b> — химическое явление (признак: <i>выделение тепла и света</i>, появление запаха дыма и золы).<br>
+      • <b>5) Выпадение хлопьев при скисании молока</b> — химическое явление (признак: <i>выпадение осадка</i> и изменение вкуса/запаха).<br>
+      <span style="color:#64748b; font-size:10.2px;"><i>(Почему не подошли 1 и 3: замерзание воды — это переход воды в лёд H<sub>2</sub>O, а растирание мела меняет только размер крупинок — это физические явления).</i></span>
+    </div>
+
+    <div class="ans-block">
+      <b>Задание 2 (Индексы, коэффициенты, скобки):</b><br>
+      • <b>а)</b> Запись <b>5H<sub>2</sub>O</b> означает <b>5 отдельных молекул сложного вещества воды</b> (в каждой молекуле связаны 2 атома водорода и 1 атом кислорода). А запись <b>10H</b> означает <b>10 отдельных, не связанных друг с другом атомов водорода</b>.<br>
+      • <b>б)</b> Разбираем <b>2Fe(OH)<sub>3</sub></b>: сначала раскрываем скобки внутри одной формулы Fe(OH)<sub>3</sub> ⟶ получаем 1Fe, 3O и 3H. Теперь умножаем всё на коэффициент <b>2</b> спереди: <b>Fe = 2 · 1 = 2 атома</b>; <b>O = 2 · 3 = 6 атомов</b>; <b>H = 2 · 3 = 6 атомов</b>. Общее число всех атомов: 2 + 6 + 6 = <b>14 атомов</b>.
+    </div>
+
+    <div class="ans-block">
+      <b>Задание 3 (Относительная молекулярная масса M<sub>r</sub>):</b><br>
+      • <b>а)</b> M<sub>r</sub>(AlCl<sub>3</sub>) = 1 · A<sub>r</sub>(Al) + 3 · A<sub>r</sub>(Cl) = 27 + 3 · <b>35,5</b> = 27 + 106,5 = <b>133,5</b> <i>(если не забыла про 35,5 у хлора — ты супермозг!)</i>.<br>
+      • <b>б)</b> M<sub>r</sub>(MgCO<sub>3</sub>) = 1 · A<sub>r</sub>(Mg) + 1 · A<sub>r</sub>(C) + 3 · A<sub>r</sub>(O) = 24 + 12 + 3 · 16 = 36 + 48 = <b>84</b>.
+    </div>
+
+    <div class="ans-block">
+      <b>Задание 4 (Массовая доля элементов в SO<sub>3</sub>):</b><br>
+      • <b>Шаг 1:</b> Считаем общую массу молекулы: M<sub>r</sub>(SO<sub>3</sub>) = 1 · 32 + 3 · 16 = 32 + 48 = <b>80</b>.<br>
+      • <b>Шаг 2:</b> Массовая доля серы: w(S) = <span class="fraction"><span class="top">1 · A<sub>r</sub>(S)</span><span class="bottom">M<sub>r</sub>(SO<sub>3</sub>)</span></span> · 100% = <span class="fraction"><span class="top">32</span><span class="bottom">80</span></span> · 100% = 0,4 · 100% = <b>40%</b>.<br>
+      • <b>Шаг 3:</b> Массовая доля кислорода (умножаем 16 на индекс 3!): w(O) = <span class="fraction"><span class="top">3 · 16</span><span class="bottom">80</span></span> · 100% = <span class="fraction"><span class="top">48</span><span class="bottom">80</span></span> · 100% = 0,6 · 100% = <b>60%</b>. <i>(Проверка: 40% + 60% = 100%!)</i>
+    </div>
+
+    <div class="ans-block" style="margin-bottom:6px;">
+      <b>Задание 5 (Типы химических реакций):</b> Ответ: <b>А — 2, Б — 3, В — 1, Г — 4</b>.<br>
+      • <b>А — 2 (Разложение):</b> до стрелки было одно сложное вещество Cu(OH)<sub>2</sub>, а после стрелки стало два (CuO и H<sub>2</sub>O).<br>
+      • <b>Б — 3 (Замещение):</b> одиночка (простое вещество Mg) вытеснил водород H<sub>2</sub> из сложного вещества H<sub>2</sub>SO<sub>4</sub>.<br>
+      • <b>В — 1 (Соединение):</b> из двух веществ (CaO и H<sub>2</sub>O) после стрелки получилось всего одно (Ca(OH)<sub>2</sub>).<br>
+      • <b>Г — 4 (Обмен):</b> два сложных вещества (AgNO<sub>3</sub> и HCl) обменялись своими половинками.
+    </div>
+
+    <!-- Финальный чек-лист уверенности для Наташи -->
+    <div style="background:linear-gradient(90deg, #eef2ff 0%, #ecfdf5 100%); border:2px solid #6366f1; border-radius:10px; padding:7px 11px;">
+      <div style="font-weight:800; font-size:11.8px; color:#1e1b4b; margin-bottom:3px;">
+        🌟 Шпаргалка-напутствие для Наташи на завтрашнее утро (пробегись глазами за 1 минуту до звонка):
+      </div>
+      <div class="grid-2" style="font-size:10.8px; color:#1e293b; gap:6px;">
+        <div>
+          ☑️ <b>Хлор в таблице Менделеева:</b> всегда бери A<sub>r</sub>(Cl) = <b>35,5</b>!<br>
+          ☑️ <b>В формуле со скобками</b> Ca(OH)<sub>2</sub> индекс за скобкой умножает всё внутри скобок (O=2, H=2).
+        </div>
+        <div>
+          ☑️ <b>Когда ищешь массовую долю w(Эл)</b>, обязательно умножай A<sub>r</sub> на индекс элемента сверху дроби!<br>
+          ☑️ <b>Ты отлично подготовилась!</b> Читай задания спокойно — у тебя всё получится на «5»! 💪✨
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Визуальное экспресс-пособие по химии • 8 класс • Удачи на контрольной, Наташа! 🍀</span>
+    <span><b>Страница 7 из 7</b></span>
+  </div>
+</div>
+
+</body>
+</html>
