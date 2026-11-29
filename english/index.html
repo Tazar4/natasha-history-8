@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="English 8 кл">
+  <meta name="theme-color" content="#0D9488">
+  <title>Английский язык (8 класс) — Present Perfect & Continuous — Для Наташи</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="На главную">
+          <div class="brand-icon">🇬🇧</div>
+          <div class="brand-text">
+            <div class="brand-title">English · 8 класс</div>
+            <div class="brand-sub">Present Perfect &amp; Continuous + 4 Present Tenses</div>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Режимы тренажёра">
+          <button class="nav-tab active" data-mode="rules" type="button">
+            <span>📚</span>
+            <span>Правила</span>
+          </button>
+          <button class="nav-tab" data-mode="cards" type="button">
+            <span>🃏</span>
+            <span>Карточки</span>
+          </button>
+          <button class="nav-tab" data-mode="quiz" type="button">
+            <span>🎯</span>
+            <span>Тренажёр</span>
+          </button>
+          <button class="nav-tab" data-mode="mistakes" type="button">
+            <span>🛠️</span>
+            <span>Ошибки</span>
+            <span class="nav-badge hidden" id="mistakesNavBadge">0</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <a class="subject-switch" href="../index.html" title="Перейти к тренажёру по истории">🏛️ История</a>
+          <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Переключить тему">🌙</button>
+          <button class="icon-btn" id="statsModalBtn" type="button" aria-label="Прогресс и настройки">⚙️</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content" id="appMain"></main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle">⚙️ Прогресс и настройки</h3>
+        <button class="close-btn" id="closeSettingsBtn" type="button">✕</button>
+      </div>
+      <div class="modal-body" id="settingsModalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
