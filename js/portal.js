@@ -33,7 +33,7 @@ function readModuleStats(mod) {
     if (!raw) return { solved: 0, cards: 0, mistakes: 0 };
     const data = JSON.parse(raw);
     const solved = Object.keys(data.answeredRight || {}).length;
-    const cards = Object.keys(data.knownCards || {}).length;
+    const cards = Object.keys(data.knownCards || data.knownOral || {}).length;
     const mistakes = Object.keys(data.mistakes || {}).length;
     return { solved, cards, mistakes };
   } catch {
